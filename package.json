@@ -1,0 +1,14 @@
+{
+  "name": "achillees-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for Achillees: EU and Polish compliance and security requirements for vibe-coded projects.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

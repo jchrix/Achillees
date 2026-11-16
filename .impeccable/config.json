@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-16T20:08:11.699Z",
+        "reason": "Claude triage: only sub-AA text is aria-hidden decoration (.step .num ghost numerals, .f-name footer wordmark the user asked to fill the footer, both #1b2026); all readable text measured >=4.5:1"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-11-16T20:08:39.839Z",
+        "reason": "Brief: user chose the captureapp.xyz style ('Capture, refined'), whose body face is Space Grotesk"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-16T20:16:06.690Z",
+        "reason": "Claude triage, false positive: static scan misses clamp() padding-block (96-200px) on section.s/.close below their border-top, and flex-centred content in the 60px nav .bar (~10px inset)"
+      }
+    ]
+  }
+}
