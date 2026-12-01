@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achillees Compliance Check</title>
+<link rel="icon" type="image/svg+xml" href="assets/achilles-shield-navy.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Achillees working tool. Same world as the landing page: black ground, one blue accent,
+   Bricolage display / Space Grotesk text / JetBrains Mono for citations and dates.
+   Deliberately single (dark) theme, matching the landing page; every colour is set explicitly. */
+:root {
+  --bg: #020304;            /* page ground */
+  --surface: #0b0e11;       /* panels */
+  --surface-2: #12161a;     /* cards inside panels, inputs */
+  --surface-3: #1b2026;     /* hover, tracks */
+  --ink: #f2f4f6;
+  --ink-2: #b8c0c8;         /* lead text */
+  --muted: #8f99a3;         /* secondary text, >= 4.5:1 on panels */
+  --line: rgba(242, 244, 246, .10);
+  --line-2: rgba(242, 244, 246, .18);
+  --accent: #6ebff2;
+  --accent-soft: rgba(110, 191, 242, .13);
+  --action: #0a6fd0;
+  --action-hover: #0b78e0;
+  --check: #e7b45a;
+  --check-soft: rgba(231, 180, 90, .14);
+  --off: #6b7580;
+  --focus: #6ebff2;
+  --a-privacy: #7aa7ff; --a-consumer: #fb923c; --a-accessibility: #2dd4bf; --a-platforms: #22d3ee; --a-data: #a3e635;
+  --a-security: #facc15; --a-liability: #f87171; --a-ai: #c4b5fd; --a-tax: #cbd5e1; --a-employment: #f472b6;
+  --grid: rgba(242, 244, 246, .07);
+  --font-display: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scrollbar-color: var(--surface-3) var(--bg); }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; min-height: 100vh; position: relative; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); font-weight: 500; }
+
+/* Corner glows, as on the landing hero */
+.glow { position: absolute; inset: 0 0 auto 0; height: 560px; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(38% 62% at 0% 0%, rgba(10, 111, 208, .55) 0%, rgba(10, 111, 208, .14) 40%, transparent 72%),
+    radial-gradient(34% 58% at 100% 0%, rgba(126, 78, 186, .48) 0%, rgba(126, 78, 186, .12) 40%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+
+/* Floating glass header */
+header.top { position: sticky; top: 12px; z-index: 40; max-width: 1180px; margin: 12px auto 0; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+header.top .hbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-height: 60px; padding: 10px 10px 10px 20px; border-radius: 999px;
+  background: rgba(14, 18, 22, .6); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(242, 244, 246, .09); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 600 18px/1 var(--font-display); letter-spacing: -0.005em; color: var(--ink); white-space: nowrap; }
+.brand svg { width: 27px; height: 34px; flex: none; color: var(--ink); }
+.sub { color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+/* Landing-page navigation */
+.brand { text-decoration: none; }
+.site-links { display: flex; gap: 26px; margin-left: auto; }
+.site-links a { position: relative; padding: 8px 0; color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 160ms ease; }
+.site-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .site-links a:hover { color: var(--ink); } .site-links a:hover::after { transform: scaleX(1); } }
+header.top button.cta { min-height: 40px; }
+@media (max-width: 960px) { .site-links { display: none; } header.top button.cta { margin-left: auto; } }
+@media (max-width: 420px) { .brand span, header.top button.cta { font-size: 13px; } header.top button.cta { padding: 0 14px; } }
+/* Project bar, above the step content */
+.panel > .projbar { padding-bottom: 20px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.projbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.projbar .sub { margin-right: 4px; font-size: 14px; }
+.projbar select, .projbar input[type="text"] { min-height: 40px; border-radius: 999px; padding: 0 16px; }
+.projbar select { padding-right: 40px; max-width: 100%; }
+.projbar input[type="text"] { flex: 1 1 200px; min-width: 0; }
+@media (max-width: 600px) { .projbar select { flex: 1 1 100%; } }
+
+/* Form controls */
+select, input[type="text"], input[type="date"], textarea { font: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); transition: border-color 160ms ease, background-color 160ms ease; }
+select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 38px; cursor: pointer; line-height: 1.2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23b8c0c8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 14px; }
+select::-ms-expand { display: none; }
+select option { background: #12161a; color: #f2f4f6; }
+input::placeholder, textarea::placeholder { color: var(--off); }
+select:hover, input[type="text"]:hover, input[type="date"]:hover, textarea:hover { border-color: var(--line-2); }
+select:focus, input[type="text"]:focus, input[type="date"]:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+button { font: 600 14px/1 var(--font-body); min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+button:active:not(:disabled) { transform: scale(.97); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--action); border-color: var(--action); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  button:hover:not(:disabled) { border-color: var(--ink); }
+  button.primary:hover:not(:disabled) { background: var(--action-hover); border-color: var(--action-hover); }
+}
+
+/* Page intro */
+.intro { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) max(24px, env(safe-area-inset-right, 0px)) 28px max(24px, env(safe-area-inset-left, 0px)); text-align: center; display: grid; gap: 14px; justify-items: center; }
+.intro h1 { margin: 0; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
+.intro h1 em { font-style: italic; color: var(--accent); padding-right: .06em; }
+.intro p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+/* Steps: pill track with the landing's blue underline on the current step */
+nav.steps { position: sticky; top: 86px; z-index: 39; display: flex; gap: 4px; width: max-content; max-width: calc(100% - 32px); margin: 8px auto 0; padding: 6px; overflow-x: auto; scrollbar-width: none;
+  background: rgba(11, 14, 17, .82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 999px; }
+nav.steps::-webkit-scrollbar { display: none; }
+nav.steps button { position: relative; border: 0; border-radius: 999px; background: none; min-height: 40px; padding: 0 16px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+nav.steps button .n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--surface-3); color: var(--ink-2); font: 600 12px/1 var(--font-body); }
+nav.steps button[aria-current="step"] { color: var(--ink); background: var(--surface-2); }
+nav.steps button:disabled { opacity: .38; cursor: not-allowed; }
+nav.steps button:disabled:active { transform: none; }
+.genwrap { margin-left: auto; display: inline-flex; align-items: center; gap: 14px; }
+.genwrap button.next { margin-left: 0; }
+.genstatus { font-size: 14px; color: var(--ink-2); }
+.genstatus:not(:empty) { animation: genPulse 1.2s ease-in-out infinite; }
+@keyframes genPulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+nav.steps button[aria-current="step"] .n { background: var(--accent); color: var(--bg); }
+@media (hover: hover) and (pointer: fine) { nav.steps button:hover:not([aria-current="step"]):not(:disabled) { color: var(--ink); border: 0; } }
+
+/* Working area */
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 32px max(24px, env(safe-area-inset-right, 0px)) 96px max(24px, env(safe-area-inset-left, 0px)); display: grid; gap: 20px; }
+section.step { display: grid; gap: 20px; }
+@keyframes stepIn { from { opacity: 0; filter: blur(8px); transform: translateY(14px); } to { opacity: 1; filter: blur(0); transform: none; } }
+section.step:not(.hidden) { animation: stepIn 520ms var(--ease-out) both; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; min-width: 0; }
+.panel h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -0.025em; margin: 0; }
+.lead { color: var(--ink-2); margin: 0; max-width: 70ch; font-size: 16px; }
+textarea#desc[readonly] { opacity: .75; }
+textarea#desc { width: 100%; min-height: 210px; line-height: 1.6; resize: vertical; font-size: 15px; padding: 14px 16px; border-radius: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button.next { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px; min-height: 44px; font-size: 15px; }
+button.next svg { width: 16px; height: 16px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { button.next:hover:not(:disabled) svg { transform: translateX(3px); } }
+#analyseStatus:empty { display: none; }
+.status { font-size: 14px; color: var(--muted); }
+.status.err { color: var(--check); }
+.analysis { display: grid; gap: 12px; font-size: 15px; }
+.analysis:not(:empty) { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; }
+.analysis ul { margin: 6px 0 0; padding-left: 20px; color: var(--ink-2); }
+
+/* Step 2: questionnaire */
+.q { padding: 18px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.q:first-child { border-top: 0; padding-top: 0; }
+.q .label { font-weight: 500; font-size: 16px; }
+.q .help { color: var(--muted); font-size: 13.5px; }
+.reason { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.reason .tag { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.reason .tag.low { background: var(--check-soft); color: var(--check); }
+.reason .tag.edited { background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; transition: border-color 160ms ease, background-color 160ms ease; }
+.seg input, .stack input { accent-color: var(--accent); margin: 0; }
+.seg label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.stack { display: grid; gap: 8px; }
+.stack label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; transition: border-color 160ms ease, background-color 160ms ease; }
+.stack input { margin-top: 3px; }
+.stack label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+@media (hover: hover) and (pointer: fine) { .seg label:hover, .stack label:hover { border-color: var(--ink-2); } }
+
+/* Step 3: obligations */
+.summary { display: flex; flex-wrap: wrap; gap: 10px 36px; align-items: baseline; }
+.summary .big { font: 500 clamp(44px, 5vw, 64px)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.summary > span:nth-child(1) .big { color: var(--accent); }
+.summary > span:nth-child(2) .big { color: var(--check); }
+.summary > span:nth-child(3) .big { color: var(--off); }
+.summary .lbl { color: var(--ink-2); font-size: 15px; }
+.notice { background: var(--check-soft); color: var(--ink); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+table.dl { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.dl td { padding: 12px 12px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.dl tr:first-child td { border-top: 0; }
+table.dl td.date { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; width: 1%; color: var(--ink-2); padding-right: 24px; }
+table.dl tr.past td { color: var(--off); }
+table.dl tr.next td { color: var(--ink); }
+table.dl tr.next td.date, table.dl tr.next td.when { color: var(--accent); font-weight: 600; }
+td.when { font-size: 13px; color: var(--muted); white-space: nowrap; width: 1%; text-align: right; padding-right: 0 !important; }
+.scroll { overflow-x: auto; }
+#rules { display: grid; gap: 28px; }
+.area { display: grid; gap: 10px; }
+.area > h3 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; color: var(--ink); }
+details.rule { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; transition: border-color 180ms ease; }
+details.rule[open] { border-color: var(--line-2); }
+details.rule summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; border-radius: 14px; }
+details.rule summary::-webkit-details-marker { display: none; }
+@media (hover: hover) and (pointer: fine) { details.rule summary:hover { background: rgba(242, 244, 246, .025); } }
+.rule .title { font-weight: 600; font-size: 15.5px; display: inline-flex; align-items: baseline; gap: 10px; }
+.rule .title::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-1px); }
+details.rule.check .title::before { background: var(--check); }
+details.rule.na .title::before { background: var(--off); }
+details.rule.na .title { color: var(--muted); text-decoration: line-through; }
+.rule .law { font-family: var(--font-mono); font-size: 12px; color: var(--muted); grid-column: 1 / -1; padding-left: 18px; }
+.pills { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pills .sub { font-variant-numeric: tabular-nums; margin-right: 4px; }
+.pill { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.pill.applies { background: var(--accent-soft); color: var(--accent); }
+.pill.check { background: var(--check-soft); color: var(--check); }
+.pill.quiet { border: 1px solid var(--line-2); color: var(--ink-2); font-weight: 500; }
+.body { padding: 2px 18px 18px; display: grid; gap: 14px; font-size: 14px; }
+.why { color: var(--ink-2); }
+.decide { display: grid; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.decide .seg label { background: var(--surface-2); }
+.decide .fields { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.decide .fields label { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.decide input[type="text"] { flex: 1 1 260px; }
+ul.actions { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+ul.actions label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; line-height: 1.5; }
+ul.actions input { accent-color: var(--accent); margin-top: 4px; width: 15px; height: 15px; flex: none; }
+ul.actions input:checked + span { color: var(--muted); text-decoration: line-through; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+dl.meta dt { color: var(--muted); }
+dl.meta dd { margin: 0; color: var(--ink-2); }
+.note { font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+.navrow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+
+/* Step 6: the plan document */
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 4vw, 48px); max-width: 880px; width: 100%; justify-self: center; color: var(--ink-2); }
+.doc h1 { font-size: clamp(26px, 3vw, 36px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 8px; color: var(--ink); }
+.doc h2 { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.doc h3 { font-size: 17px; margin: 22px 0 6px; color: var(--ink); }
+.doc p, .doc li { max-width: 72ch; }
+.doc strong { color: var(--ink); }
+.doc table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0; }
+.doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 10px 9px 0; vertical-align: top; }
+.doc th { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.doc .meta-line { color: var(--muted); font-size: 13px; }
+.doc .box { background: var(--check-soft); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+
+/* Step 4: site map */
+.sitebar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.root { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding: 0 4px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; align-items: start; }
+.group { display: grid; gap: 12px; }
+.group > h3 { font: 600 14px/1.2 var(--font-body); margin: 0; color: var(--ink-2); padding-bottom: 10px; border-bottom: 2px solid var(--surface-3); }
+.page { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; transition: opacity .2s ease, transform 200ms var(--ease-out), border-color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .page:hover { transform: translateY(-2px); border-color: var(--line-2); } }
+.page.custom { border-style: dashed; border-color: var(--line-2); }
+.page.dim { opacity: .3; }
+.page .pname { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+.page .pname .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+.page .purpose { font-size: 13px; color: var(--muted); }
+.page ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.page li { font-size: 13px; display: grid; gap: 2px; line-height: 1.45; }
+.page li .rt { font-size: 11.5px; font-weight: 600; color: var(--accent); }
+.page li .rt.sec { color: var(--check); }
+.page li.hl { background: var(--accent-soft); border-radius: 8px; padding: 6px 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.legend .l-law::before { background: var(--accent); }
+.legend .l-sec::before { background: var(--check); }
+.legend .l-custom::before { border: 1px dashed var(--ink-2); }
+
+/* Step 5: security */
+#secList { display: grid; gap: 28px !important; }
+.secgroup { display: grid; gap: 10px; }
+.secgroup > h3 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; }
+.ctl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; transition: border-color 200ms ease, opacity 200ms ease; }
+.ctl.done { border-color: rgba(110, 191, 242, .45); }
+.ctl.done .head .t::after { content: "Done"; margin-left: 10px; font: 600 11.5px/1 var(--font-body); padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; }
+.ctl.na { opacity: .55; }
+.ctl .head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ctl .head .t { font-weight: 600; font-size: 15.5px; }
+.ctl ul { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; color: var(--ink-2); }
+.ctl .sup { font-size: 13px; color: var(--muted); }
+.ctl select { font-size: 13px; min-height: 36px; padding: 0 38px 0 16px; border-radius: 999px; font-weight: 500; }
+.learn { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+.learn summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; font-weight: 600; color: var(--accent); border-radius: 8px; }
+.learn summary::-webkit-details-marker { display: none; }
+.learn summary svg { width: 12px; height: 12px; transition: transform 220ms var(--ease-out); }
+.learn[open] summary svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .learn summary:hover { color: var(--ink); } }
+.learn .lbody { display: grid; gap: 12px; padding: 8px 0 4px; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 74ch; }
+.learn[open] .lbody { animation: stepIn 360ms var(--ease-out) both; }
+.learn .lsrc { display: grid; gap: 6px; font-size: 13px; }
+.learn .lsrc span { color: var(--muted); }
+.learn .lsrc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.learn .lsrc li::before { display: none; }
+.secnote { color: var(--muted); font-size: 13px; }
+#secSummary { font: 500 15px/1.2 var(--font-body); color: var(--ink); }
+.bar { height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; flex: 1 1 200px; max-width: 360px; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 500ms var(--ease-out); }
+
+/* Site map canvas */
+.viewtoggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+.viewtoggle button { border: 0; min-height: 34px; padding: 0 14px; color: var(--muted); }
+.viewtoggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.canvaswrap { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; height: 700px; }
+.canvaswrap:fullscreen { height: 100vh; border-radius: 0; }
+.ctools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); z-index: 2; }
+.ctools button { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.ctools .zoomlvl { font-family: var(--font-mono); font-size: 12px; color: var(--muted); min-width: 44px; text-align: center; }
+.arealegend { position: relative; display: flex; align-items: center; margin-left: auto; }
+.amenu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; min-width: 160px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13px; font-weight: 500; }
+.amenu-btn span { flex: 1; text-align: left; }
+.amenu-btn svg { width: 14px; height: 14px; color: var(--ink-2); transition: transform 200ms var(--ease-out); }
+.amenu-btn[aria-expanded="true"] { border-color: var(--accent); }
+.amenu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.amenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: rgba(18, 22, 26, .96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); display: grid; gap: 2px; transform-origin: top right; animation: amenuIn 160ms var(--ease-out) both; }
+@keyframes amenuIn { from { opacity: 0; transform: scale(.97) translateY(-4px); } to { opacity: 1; transform: none; } }
+.amenu li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; outline: none; }
+.amenu li:hover, .amenu li:focus-visible, .amenu li:focus { background: var(--surface-3); color: var(--ink); }
+.amenu li[aria-selected="true"] { color: var(--ink); font-weight: 600; background: var(--accent-soft); }
+.adot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.adot.all { background: conic-gradient(var(--a-privacy) 0 25%, var(--a-consumer) 0 50%, var(--a-data) 0 75%, var(--a-ai) 0); }
+@media (prefers-reduced-motion: reduce) { .amenu { animation: none; } .amenu-btn svg { transition: none; } }
+.areachip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.areachip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.areachip[aria-pressed="true"] { border-color: var(--ink); }
+.vpwrap { position: relative; min-height: 0; display: grid; }
+.vp { position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none;
+  background-color: var(--bg); background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+.vp.panning { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.world svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.world svg path { fill: none; stroke: var(--ink-2); stroke-opacity: .35; stroke-width: 1.5; }
+.world svg path.dim { stroke-opacity: .08; }
+.cnode { position: absolute; width: 236px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; cursor: move; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); transition: opacity .15s; }
+.cnode.dragging { box-shadow: 0 14px 34px rgba(0, 0, 0, .55); z-index: 5; }
+.cnode.sel { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cnode.dim { opacity: .25; }
+.cnode.custom { border-style: dashed; border-color: var(--line-2); }
+.cnode.croot { width: 200px; background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.cnode.croot .nt { color: var(--bg); }
+.cnode.croot .ns { color: var(--bg); opacity: .8; }
+.cnode.grp { width: 200px; background: var(--accent-soft); border-color: rgba(110, 191, 242, .4); }
+.cnode .nt { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.cnode .ns { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 3px 8px 3px 7px; border-radius: 999px; background: var(--bg); color: var(--ink); white-space: nowrap; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.badge.hit { outline: 1.5px solid currentColor; }
+.cdetail { position: absolute; top: 14px; right: 14px; width: min(340px, calc(100% - 28px)); max-height: calc(100% - 28px); overflow: auto; background: rgba(18, 22, 26, .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); border-radius: 16px; padding: 18px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); z-index: 3; display: grid; gap: 10px; }
+.cdetail h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; padding-right: 32px; }
+.cdetail .x { position: absolute; top: 10px; right: 10px; min-height: 30px; width: 30px; padding: 0; font-size: 16px; }
+.cdetail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cdetail li { font-size: 13px; display: grid; gap: 2px; padding-left: 10px; border-left: 2px solid var(--line); }
+.cdetail li .rt { font-size: 11.5px; font-weight: 600; }
+.chelp { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; z-index: 2; }
+
+footer.disc { font-size: 13px; color: var(--muted); max-width: 72ch; justify-self: center; text-align: center; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 8px); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity 200ms ease, transform 260ms var(--ease-out); pointer-events: none; z-index: 60; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.copybox { width: 100%; min-height: 200px; font-family: var(--font-mono); font-size: 12px; display: none; }
+.hidden { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .toast, .bar > i, .page, .learn summary svg { transition: none; }
+  .learn[open] .lbody { animation: none; }
+  section.step:not(.hidden) { animation: none; }
+  .genstatus:not(:empty) { animation: none; }
+}
+@media (max-width: 760px) { nav.steps { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } }
+@media (max-width: 600px) { .doc { padding: 20px 16px; } .wrap { padding: 20px 16px 64px; } .rule .law { padding-left: 0; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="hbar">
+    <a class="brand" href="index.html" aria-label="Achillees home"><svg viewBox="25 10 150 192" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter" stroke-miterlimit="8"><path d="M82 50 H34 V100 C34 130 50 154 72 172"/><path d="M118 50 H166 V100 C166 150 136 180 100 194 C93 191 87 187 82 183"/><path d="M62 112 A38 38 0 0 1 100 74"/><path d="M100 74 A38 38 0 0 1 138 112"/><path d="M58 112 H142"/><path d="M62 112 V142 L84 170 H91 M138 112 V142 L116 170 H109"/><path d="M77 112 V128 H91 V170 M123 112 V128 H109 V170"/><path d="M100 112 V134"/></g><path d="M100 16 L113 31 L104 74 H96 L87 31 Z" fill="currentColor"/></svg>Achillees</a>
+    <nav class="site-links" aria-label="Achillees">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#deadlines">Compliances</a>
+      <a href="index.html#coverage">Coverage</a>
+      <a href="index.html#plan">The plan</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <button type="button" class="primary cta" id="ctaTop">Check idea or feature</button>
+  </div>
+</header>
+<div class="intro">
+  <h1>Check an idea or <em>feature</em></h1>
+  <p>EU and Polish rules for your vibe-coded project · rules as of <span id="asof" class="mono"></span></p>
+</div>
+<nav class="steps" aria-label="Steps">
+  <button type="button" data-step="describe"><span class="n">1</span>Describe the idea</button>
+  <button type="button" data-step="review"><span class="n">2</span>Review answers</button>
+  <button type="button" data-step="obligations"><span class="n">3</span>Compliance</button>
+  <button type="button" data-step="sitemap"><span class="n">4</span>Site map</button>
+  <button type="button" data-step="security"><span class="n">5</span>Security</button>
+  <button type="button" data-step="plan"><span class="n">6</span>Compliance plan</button>
+</nav>
+
+<div class="wrap">
+  <!-- Step 1 -->
+  <section id="step-describe" class="step">
+    <div class="panel">
+      <div class="projbar">
+        <label for="projSel" class="sub">Project</label>
+        <select id="projSel"></select>
+        <input id="projName" type="text" placeholder="Project name" aria-label="Project name">
+        <button id="newBtn" type="button">New project</button>
+        <button id="delBtn" type="button">Delete</button>
+      </div>
+      <h2>Describe the product idea</h2>
+      <p class="lead">Explain it like you would to a friend: what it does, who uses it, how it makes money, what data it handles and whether AI is involved.</p>
+      <label for="desc" class="sub">Product description</label>
+      <textarea id="desc" placeholder="e.g. A mobile app for freelancers in Poland and Germany to track invoices. Users sign up with email, upload receipts, and an AI assistant answers tax questions. €9/month subscription via Stripe. We use PostHog analytics. Two-person company based in Warsaw."></textarea>
+      <div class="row">
+        <button id="enhanceBtn" type="button">Enhance prompt</button>
+        <button id="undoEnhanceBtn" type="button" class="hidden">Undo enhance</button>
+        <button id="analyseBtn" type="button" class="primary next">Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <span id="analyseStatus" class="status" role="status" aria-live="polite"></span>
+      <div id="analysisBox" class="analysis hidden" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section id="step-review" class="step">
+    <div class="panel">
+      <h2>Review and edit the answers</h2>
+      <p class="lead">Each suggestion shows why it was chosen. Amber means Claude was unsure: confirm those first. Every change updates the obligations straight away.</p>
+      <form id="form"></form>
+    </div>
+    <div class="navrow"><button type="button" data-go="describe">Back</button><button type="button" class="primary next" data-go="obligations">Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </section>
+
+  <!-- Step 3 -->
+  <section id="step-obligations" class="step">
+    <!-- Summary counts and deadlines table removed from view; kept hidden because the script still fills them. Deadlines remain in the downloaded plan. -->
+    <div class="hidden" aria-hidden="true"><div id="summary" class="summary"></div><table class="dl"><tbody id="deadlines"></tbody></table></div>
+    <div class="panel">
+      <div id="outside"></div>
+      <h2>Compliance for your Project</h2>
+      <p class="lead">These are the rules that apply to your project. Keep each one in your plan, check it with a lawyer, or mark it not applicable and say why.</p>
+      <div id="rules"></div>
+    </div>
+    <div class="navrow"><button type="button" data-go="review">Back</button><span class="genwrap"><span id="genStatus" class="genstatus" role="status" aria-live="polite"></span><button type="button" class="primary next" id="genBtn">Generate</button></span></div>
+  </section>
+
+  <!-- Step 4 -->
+  <section id="step-sitemap" class="step">
+    <div class="panel">
+      <h2>Site map and where compliance lands</h2>
+      <p class="lead">The pages your app needs, built from your earlier answers, and the compliance work to build into each one.</p>
+      <div class="sitebar hidden" aria-hidden="true">
+        <span class="viewtoggle" role="group" aria-label="Site map view"><button type="button" id="viewList" aria-pressed="true">List</button><button type="button" id="viewCanvas" aria-pressed="false">Canvas</button></span>
+        <span class="hidden" aria-hidden="true"><button id="tailorBtn" type="button" tabindex="-1"></button><button id="resetPagesBtn" type="button" tabindex="-1"></button><select id="hlSel" tabindex="-1"></select><span id="tailorStatus"></span></span>
+      </div>
+    </div>
+    <div class="root" id="siteRoot"></div>
+    <div id="groups" class="groups"></div>
+    <div id="canvasWrap" class="canvaswrap hidden">
+      <div class="ctools">
+        <button type="button" id="zOut" aria-label="Zoom out">−</button>
+        <span id="zLvl" class="zoomlvl">100%</span>
+        <button type="button" id="zIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zFit">Fit</button>
+        <button type="button" id="zTidy">Tidy layout</button>
+        <button type="button" id="zFull">Full screen</button>
+        <div id="areaLegend" class="arealegend" role="group" aria-label="Highlight a compliance area"></div>
+      </div>
+      <div class="vpwrap">
+        <div id="vp" class="vp" aria-label="Site map canvas. Drag the background to pan, scroll to zoom, drag pages to move them.">
+          <div id="world" class="world"><svg id="edges" width="1" height="1" aria-hidden="true"></svg></div>
+        </div>
+        <div id="cdetail" class="cdetail hidden" role="dialog" aria-label="Page compliance details"></div>
+        <div class="chelp">Drag background to pan · scroll or pinch to zoom · drag cards to move · click a card for details</div>
+      </div>
+    </div>
+    <div class="navrow"><button type="button" data-go="obligations">Back</button><button type="button" class="primary next" data-go="security">Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </section>
+
+  <!-- Step 5 -->
+  <section id="step-security" class="step">
+    <div class="panel">
+      <h2>Security for this web app</h2>
+      <p class="lead">Controls picked from your answers and sorted by when you need them. Set a status as you go; it carries into the plan.</p>
+      <div class="sitebar"><span id="secSummary" class="sub"></span><div class="bar" aria-hidden="true"><i id="secBar" style="width:0"></i></div></div>
+    </div>
+    <div id="secList" style="display:grid;gap:16px"></div>
+    <p class="secnote">These controls are good practice, not law, unless an obligation above requires them.</p>
+    <div class="navrow"><button type="button" data-go="sitemap">Back</button><button type="button" class="primary" data-go="plan">Build compliance plan</button></div>
+  </section>
+
+  <!-- Step 4 -->
+  <section id="step-plan" class="step">
+    <div class="panel">
+      <h2>Compliance plan</h2>
+      <p class="lead">Generated from your description, answers and decisions. Download it to keep, edit or share. The .html version opens in Word or Google Docs and prints to PDF.</p>
+      <div class="row">
+        <button id="dlMd" type="button" class="primary">Download .md</button>
+        <button id="dlHtml" type="button">Download .html</button>
+        <button id="copyMd" type="button">Copy as Markdown</button>
+        <span id="dlStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <textarea id="copybox" class="copybox" aria-label="Plan as Markdown" readonly></textarea>
+    </div>
+    <article id="doc" class="doc"></article>
+    <footer class="disc">This tool builds a checklist from public sources; it is not legal advice. Your projects are stored only in this browser.</footer>
+  </section>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Personal compliance navigator — EU + Poland rules map.
+// Single source of truth for the web tool and the Claude skill reference.
+// Verified against sources on 14 Nov 2026 unless an entry says "from memory".
+// Status values: "applies" = the trigger is clearly met; "check" = likely, depends on details.
+
+var RULES_AS_OF = "2026-11-14";
+
+var QUESTIONS = [
+  { id: "eu", type: "bool", label: "Will people or businesses in the EU use it, or are you established in the EU?", help: "Almost every rule below is gated on this." },
+  { id: "pl", type: "bool", label: "Is the business behind it established in Poland?", help: "Polish company, sole trader (JDG), or a permanent establishment in Poland." },
+  { id: "size", type: "choice", label: "Size of the business behind it", options: [
+      ["micro", "Micro: under 10 people and ≤ €2m turnover"],
+      ["small", "Small: under 50 people and ≤ €10m turnover"],
+      ["medium", "Medium: under 250 people and ≤ €50m turnover"],
+      ["large", "Large: bigger than that"]] },
+  { id: "audience", type: "choice", label: "Who are the customers?", options: [
+      ["b2b", "Businesses only"], ["b2c", "Consumers only"], ["both", "Both"]] },
+  { id: "personal", type: "bool", label: "Does it collect or process personal data?", help: "Accounts, emails, IPs, analytics IDs, support tickets, logs with user IDs." },
+  { id: "sensitive", type: "bool", label: "Any higher-risk data use?", help: "Health, biometrics, religion or other special categories; children's data; large-scale tracking or profiling; location history." },
+  { id: "cookies", type: "bool", label: "Non-essential cookies, pixels or SDKs?", help: "Analytics, advertising, session replay, A/B testing tools." },
+  { id: "marketing", type: "bool", label: "Do you send marketing emails, SMS or push messages?" },
+  { id: "sellsOnline", type: "bool", label: "Can consumers buy, subscribe or sign a contract online?" },
+  { id: "hosting", type: "bool", label: "Does it store content that users upload or write?", help: "Files, posts, comments, listings, messages." },
+  { id: "publicPlatform", type: "bool", label: "Is that user content shown to the public or other users, or is it a marketplace?" },
+  { id: "saas", type: "bool", label: "Is it a SaaS, cloud or hosted data-processing service for customers?" },
+  { id: "distributed", type: "bool", label: "Do you ship software that people install or embed, commercially?", help: "Mobile or desktop app, SDK, library, firmware, plugin. Pure web SaaS is no; non-monetised open source is no." },
+  { id: "connected", type: "bool", label: "Is there a connected hardware product (IoT, device, vehicle)?" },
+  { id: "ai", type: "multi", label: "AI in the project (tick all that apply)", options: [
+      ["use", "We use AI tools or models in our work or product"],
+      ["interact", "AI talks or chats directly with users"],
+      ["generate", "AI generates images, audio, video or text that people see"],
+      ["highrisk", "AI used for hiring, credit, education, insurance pricing, essential services, biometrics or similar"],
+      ["gpai", "We train or provide a general-purpose AI model to others"]] },
+  { id: "nis2", type: "choice", label: "Which best describes the business's sector?", options: [
+      ["none", "None of these"],
+      ["digital_infra", "Cloud computing, data centre, CDN, DNS, domain registry or trust services"],
+      ["msp", "Managed IT or managed security services for businesses"],
+      ["digital_provider", "Online marketplace, search engine or social network"],
+      ["other_sector", "Energy, transport, health, finance, water, manufacturing, food, waste, chemicals, post, research or public administration"]] },
+  { id: "regulatedCustomers", type: "bool", label: "Do you sell to banks, insurers, payment firms or NIS2-regulated companies?", help: "They will push security requirements down to you by contract." },
+  { id: "plVat", type: "bool", label: "Is the business VAT-registered in Poland or issuing invoices to Polish businesses?" },
+  { id: "people50", type: "bool", label: "Do 50 or more people work for the business, contractors included?" }
+];
+
+var EXAMPLE_PROFILE = {
+  name: "Example: Polish B2C SaaS with an AI assistant",
+  eu: true, pl: true, size: "micro", audience: "both", personal: true, sensitive: false,
+  cookies: true, marketing: true, sellsOnline: true, hosting: true, publicPlatform: false,
+  saas: true, distributed: false, connected: false, ai: ["use", "interact"], nis2: "none",
+  regulatedCustomers: false, plVat: true, people50: false
+};
+
+function has(a, k) { return Array.isArray(a.ai) && a.ai.indexOf(k) !== -1; }
+function atLeastMedium(a) { return a.size === "medium" || a.size === "large"; }
+function consumers(a) { return a.audience === "b2c" || a.audience === "both"; }
+
+var RULES = [
+  {
+    id: "gdpr", area: "Privacy", title: "GDPR baseline", law: "Regulation (EU) 2016/679 (GDPR); Polish Act on Personal Data Protection 2018; regulator: UODO",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.personal ? "applies" : null; },
+    why: "You process personal data of people in the EU.",
+    actions: [
+      "Map what personal data you collect, why, where it is stored and who receives it (record of processing, required unless you are under 250 staff AND processing is occasional and low-risk; keep one anyway)",
+      "Pick a lawful basis for each purpose; publish a privacy notice",
+      "Sign data processing agreements with every processor (hosting, email, analytics, AI APIs)",
+      "Check international transfers (US vendors: EU-US Data Privacy Framework or SCCs)",
+      "Set retention periods and a deletion routine",
+      "Handle data-subject requests (access, deletion, portability) within one month",
+      "Write a breach procedure: notify UODO within 72 hours where required"
+    ],
+    dates: [["2018-05-25", "In force"]],
+    penalty: "Up to €20m or 4% of worldwide annual turnover",
+    sources: [["GDPR text (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2016/679/oj"]],
+    note: "Well-established law; dates and fine caps from the regulation text."
+  },
+  {
+    id: "gdpr-risk", area: "Privacy", title: "GDPR higher-risk processing", law: "GDPR Arts 9, 35, 37; Art 8 (children)",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.personal && a.sensitive ? "applies" : null; },
+    why: "You flagged special-category data, children's data or large-scale tracking.",
+    actions: [
+      "Run a Data Protection Impact Assessment (DPIA) before launch",
+      "For special categories, find an Art 9 condition (usually explicit consent)",
+      "Check whether you must appoint a Data Protection Officer (core activity = large-scale monitoring or special categories)",
+      "For children under 16 in Poland, information-society services need parental consent (from memory: Poland did not lower the GDPR default of 16; verify)",
+      "Apply privacy by default: minimise collection, shorter retention, stronger access control"
+    ],
+    dates: [],
+    penalty: "Up to €20m or 4% of worldwide annual turnover",
+    sources: [["GDPR text (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2016/679/oj"]],
+    note: "From the regulation text; the Polish age-of-consent point is from memory."
+  },
+  {
+    id: "cookies", area: "Privacy", title: "Cookies and device storage (ePrivacy)", law: "Polish Electronic Communications Law (PKE) art. 399–400; ePrivacy Directive 2002/58/EC",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.cookies ? "applies" : null; },
+    why: "You use non-essential cookies, pixels or SDKs on EU users' devices.",
+    actions: [
+      "Get prior opt-in consent before setting analytics or marketing cookies; refusing must be as easy as accepting",
+      "Load no non-essential tags until consent is given",
+      "List each cookie or SDK, its purpose and lifetime in a cookie notice",
+      "Keep consent records; let users withdraw at any time",
+      "Other EU countries have their own ePrivacy laws; the rule is similar but check local guidance if you target them"
+    ],
+    dates: [["2024-11-10", "PKE in force in Poland"]],
+    penalty: "Fines from UKE / UODO; GDPR fines where personal data is involved",
+    sources: [["Grant Thornton: PKE and data protection", "https://grantthornton.pl/publikacja/prawo-komunikacji-elektronicznej-a-ochrona-danych-osobowych/"],
+              ["PKE art. 399 text", "https://standardyprawa.pl/akt/532/art/63604"]]
+  },
+  {
+    id: "marketing", area: "Privacy", title: "Electronic direct marketing", law: "PKE art. 398 and 400; GDPR",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.marketing ? "applies" : null; },
+    why: "You send marketing by email, SMS or push.",
+    actions: [
+      "Collect prior, specific consent for each channel (email, SMS, phone); no pre-ticked boxes",
+      "Keep proof of consent: who, when, which wording",
+      "Include an easy unsubscribe in every message and honour it promptly",
+      "Keep transactional messages free of marketing content, or treat them as marketing"
+    ],
+    dates: [["2024-11-10", "PKE in force in Poland"]],
+    penalty: "Fines from UKE / UODO",
+    sources: [["PKE art. 398–400 overview", "https://edlaw.eduverse.com/docs/jurisdiction/nat/pl/pke"]]
+  },
+  {
+    id: "consumer", area: "Consumer", title: "Online consumer contracts and the withdrawal button", law: "Consumer Rights Directive 2011/83/EU as amended by Directive (EU) 2023/2673; Polish Consumer Rights Act",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.sellsOnline && consumers(a) ? "applies" : null; },
+    why: "Consumers can buy or subscribe through your online interface.",
+    actions: [
+      "Show the required pre-contract information (trader identity, total price, renewal terms, withdrawal rights) before the order button",
+      "Label the order button clearly (e.g. 'order with obligation to pay')",
+      "Offer the 14-day right of withdrawal where it applies, or get the consent and acknowledgement needed to lose it for digital content and services",
+      "Since 19 June 2026: provide an always-available online withdrawal function ('withdraw from contract here'), two-step, with confirmation",
+      "Make cancelling a subscription as easy as signing up",
+      "Publish terms of service and a complaints procedure"
+    ],
+    dates: [["2026-06-19", "Withdrawal button required"]],
+    penalty: "Consumer-authority fines (UOKiK in Poland); EU coordinated enforcement up to 4% of turnover",
+    sources: [["Hogan Lovells: withdrawal button", "https://www.hoganlovells.com/en/publications/eu-consumer-protection-law-update-new-mandatory-withdrawal-button-what-online-traders-need-to-know"],
+              ["iubenda: Directive 2023/2673", "https://www.iubenda.com/en/?p=220130"]]
+  },
+  {
+    id: "pl-eservices", area: "Consumer", title: "Polish e-services terms (regulamin)", law: "Polish Act on Providing Services by Electronic Means (UŚUDE)",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.pl && (a.saas || a.sellsOnline || a.hosting) ? "check" : null; },
+    why: "You provide an electronic service from Poland.",
+    actions: [
+      "Publish a regulamin (terms of service for the electronic service) free of charge before the contract",
+      "Cover the required items: service types, technical requirements, prohibition on illegal content, complaints procedure",
+      "Have a Polish lawyer review it once, and again on major changes"
+    ],
+    dates: [],
+    penalty: "Consumer-authority action; unenforceable terms",
+    sources: [],
+    note: "From memory, not re-verified in this pass. Confirm with ISAP (isap.sejm.gov.pl) or a Polish lawyer."
+  },
+  {
+    id: "eaa", area: "Accessibility", title: "Accessibility of e-commerce and digital services", law: "European Accessibility Act (Directive 2019/882); Polish Accessibility Act (PAD) of 26 April 2024",
+    kind: "Legal",
+    status: function (a) {
+      if (!(a.eu && a.sellsOnline && consumers(a))) return null;
+      return a.size === "micro" ? null : "applies";
+    },
+    why: "You run a consumer e-commerce service and are not a micro-enterprise.",
+    actions: [
+      "Make the whole purchase journey accessible: navigation, product choice, cart, payment (WCAG 2.1 AA is the practical target)",
+      "Publish an accessibility statement describing how the service meets the requirements",
+      "Make support channels accessible",
+      "If an accessibility requirement would be a disproportionate burden, document the assessment"
+    ],
+    dates: [["2025-06-28", "In force in Poland"]],
+    penalty: "Fines and orders to adapt or stop the service",
+    sources: [["gov.pl: PAD and e-commerce", "https://www.gov.pl/web/dostepnosc-cyfrowa/polski-akt-o-dostepnosci--uslugi-handlu-elektronicznego"],
+              ["PARP: PAD published", "https://www.parp.gov.pl/component/content/article/88869:opublikowano-polski-akt-o-dostepnosci"]],
+    note: "Micro-enterprises providing services are exempt. Other covered services include banking, e-books, transport ticketing and electronic communications."
+  },
+  {
+    id: "dsa", area: "Platforms", title: "Digital Services Act (hosting and platforms)", law: "Regulation (EU) 2022/2065 (DSA)",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.hosting ? "applies" : null; },
+    why: "You store content provided by users, which makes you a hosting service.",
+    actions: [
+      "Name a single point of contact for authorities and users",
+      "Explain content rules and moderation in your terms",
+      "Provide a notice-and-action mechanism for reporting illegal content (Art 16)",
+      "Send a statement of reasons when you remove or restrict content (Art 17)",
+      "Report suspected serious criminal offences to authorities (Art 18)",
+      "If you are a public platform or marketplace and not micro/small: add complaint handling, out-of-court dispute settlement, trusted flaggers, ad transparency, no dark patterns, and trader traceability for marketplaces"
+    ],
+    dates: [["2024-02-17", "Fully applicable"]],
+    penalty: "Up to 6% of worldwide annual turnover",
+    sources: [["K&L Gates: DSA obligations by tier", "https://klgates.com/Gentle-Reminder-DSA-Obligations-Will-Apply-to-Online-Intermediary-Services-Starting-17-February-2024-1-3-2024"],
+              ["Taylor Wessing: DSA overview and SME exemption", "https://www.taylorwessing.com/de/interface/2022/the-eus-digital-services-act/digital-services-act---an-overview"]],
+    note: "Platform-tier duties (Arts 19–28 and 29–32) do not apply to micro and small enterprises."
+  },
+  {
+    id: "data-act-cloud", area: "Data", title: "Data Act: cloud and SaaS switching", law: "Regulation (EU) 2023/2854 (Data Act), Chapter VI",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.saas ? "applies" : null; },
+    why: "You provide a data processing service (SaaS, PaaS, IaaS) to customers in the EU.",
+    actions: [
+      "Put switching terms in the contract: customer can switch or exit with at most 2 months' notice",
+      "Support export of the customer's data and digital assets in a usable format",
+      "Tell customers about switching procedures, export formats and known limits",
+      "Charge at most cost-based switching fees now; no switching charges from 12 January 2027"
+    ],
+    dates: [["2025-09-12", "Core obligations apply"], ["2027-01-12", "Switching charges banned"]],
+    penalty: "Set by Member States",
+    sources: [["Eubelius: Data Act timeline", "https://www.eubelius.com/en/news/the-eu-data-act-in-force-what-changes-on-12-september-2025"],
+              ["Birketts: Data Act is live", "https://www.birketts.co.uk/legal-update/the-eu-data-act-is-live/"]],
+    note: "Mostly aimed at B2B contracts; check whether limited exemptions (e.g. custom-built services) apply."
+  },
+  {
+    id: "data-act-iot", area: "Data", title: "Data Act: connected products", law: "Regulation (EU) 2023/2854 (Data Act), Chapters II–III",
+    kind: "Legal",
+    status: function (a) { return a.eu && a.connected ? "applies" : null; },
+    why: "You make a connected product or a related service.",
+    actions: [
+      "Give users access to the data their product and related service generate",
+      "Products placed on the market after 12 September 2026 must make that data accessible by design and by default",
+      "Give pre-contract information about what data is generated and how to access it",
+      "Share data with third parties at the user's request on fair terms"
+    ],
+    dates: [["2025-09-12", "Access rights apply"], ["2026-09-12", "Access by design for new products"]],
+    penalty: "Set by Member States",
+    sources: [["Eubelius: Data Act timeline", "https://www.eubelius.com/en/news/the-eu-data-act-in-force-what-changes-on-12-september-2025"]]
+  },
+  {
+    id: "cra", area: "Security", title: "Cyber Resilience Act", law: "Regulation (EU) 2024/2847 (CRA)",
+    kind: "Legal",
+    status: function (a) { return a.eu && (a.distributed || a.connected) ? "applies" : null; },
+    why: "You place a product with digital elements (installed software or connected hardware) on the EU market commercially.",
+    actions: [
+      "Now: register on ENISA's Single Reporting Platform",
+      "Now: report actively exploited vulnerabilities and severe incidents (24-hour early warning) and inform affected users",
+      "Set up a vulnerability-handling process and a way for people to report vulnerabilities to you",
+      "By 11 December 2027: meet the essential cybersecurity requirements, keep technical documentation and an SBOM, run conformity assessment, apply CE marking, and provide security updates for the support period",
+      "Check whether your product is 'important' or 'critical' (stricter conformity assessment)"
+    ],
+    dates: [["2026-09-11", "Reporting obligations apply"], ["2027-12-11", "Full requirements apply"]],
+    penalty: "Up to €15m or 2.5% of worldwide turnover",
+    sources: [["Crowell & Moring: CRA reporting live", "https://www.mondaq.com/compliance/1843102/its-live-the-cyber-resilience-act-reporting-is-mandatory-as-of-today-11-september-2026"],
+              ["Goodwin: CRA reporting obligations", "https://www.goodwinlaw.com/en/insights/publications/2026/09/alerts-lifesciences-technology-preparing-for-eu-cyber-resilience-act"],
+              ["Travers Smith: open-source scope", "https://www.traverssmith.com/knowledge/knowledge-container/the-eu-cyber-resilience-acts-vulnerability-and-incident-reporting-requirements-are-now-live/"]],
+    note: "Pure SaaS is generally outside the CRA unless it is the remote data processing for a product. Non-monetised open source is out of scope."
+  },
+  {
+    id: "pld", area: "Liability", title: "Product liability for software", law: "Directive (EU) 2024/2853 (new Product Liability Directive)",
+    kind: "Legal",
+    status: function (a) { return a.eu && (a.distributed || a.connected || a.saas) ? "check" : null; },
+    why: "Software, including AI systems and updates, counts as a 'product' under the new directive.",
+    actions: [
+      "Expect strict (no-fault) liability for damage caused by defective software placed on the market after 8 December 2026",
+      "Keep providing security updates: failing to fix vulnerabilities while you control the product can make it defective",
+      "Keep design, testing and update records; courts can order disclosure and presume defectiveness",
+      "Review your contracts and insurance"
+    ],
+    dates: [["2026-12-09", "Transposition deadline; applies to products placed on market after 8 Dec 2026"]],
+    penalty: "Civil liability for damages",
+    sources: [["CMS: new PLD", "https://cms.law/en/int/publication/the-new-eu-product-liability-directive-eu-2024-2853"],
+              ["Reed Smith: transposition status", "https://www.reedsmith.com/articles/eu-product-liability-directive-where-things-stand-with-member-state-transposition/"],
+              ["DLA Piper: Polish bill", "https://www.dlapiper.com/en-ca/insights/publications/product-regulation-and-compliance-update-series/2026/may-2026"]],
+    note: "Marked 'check' because the Polish implementing act was still a bill in mid-2026 and liability turns on facts."
+  },
+  {
+    id: "ai-literacy", area: "AI", title: "AI Act: AI literacy and prohibited practices", law: "Regulation (EU) 2024/1689 (AI Act) Arts 4–5",
+    kind: "Legal",
+    status: function (a) { return a.eu && Array.isArray(a.ai) && a.ai.length ? "applies" : null; },
+    why: "You provide or deploy AI systems.",
+    actions: [
+      "Make sure people who build or use AI systems for you have sufficient AI literacy; record what training you gave",
+      "Confirm you do none of the prohibited practices (e.g. manipulative techniques, social scoring, emotion recognition at work or school, untargeted face scraping)"
+    ],
+    dates: [["2025-02-02", "Prohibitions and AI literacy apply"]],
+    penalty: "Prohibited practices: up to €35m or 7% of turnover",
+    sources: [["Aguardic: what was not delayed", "https://www.aguardic.com/blog/eu-ai-act-article-50-august-2-readiness"]]
+  },
+  {
+    id: "ai-transparency", area: "AI", title: "AI Act: transparency (Article 50)", law: "AI Act Art 50",
+    kind: "Legal",
+    status: function (a) { return a.eu && (has(a, "interact") || has(a, "generate")) ? "applies" : null; },
+    why: "Your AI interacts with people or generates content they see.",
+    actions: [
+      "Tell people they are interacting with an AI system, unless it is obvious",
+      "If you provide a generative system: mark outputs in a machine-readable way (watermark or metadata)",
+      "If you deploy deepfakes or AI-generated text published to inform the public: label them",
+      "If you build on a third-party model API, ask the provider in writing how they meet the marking duty"
+    ],
+    dates: [["2026-08-02", "Article 50 applies"], ["2026-12-02", "Marking grace period ends for systems on the market before 2 Aug 2026"]],
+    penalty: "Up to €15m or 3% of turnover",
+    sources: [["Addleshaw Goddard: Article 50 and grace period", "https://www.addleshawgoddard.com/link/ddfd91aa7c2d47f590734875b3d3f577.aspx"],
+              ["Responsible AI Platform: Art 50 in practice", "https://www.aiactblog.nl/en/posts/article-50-transparency-obligations-practical-2026"]]
+  },
+  {
+    id: "ai-highrisk", area: "AI", title: "AI Act: high-risk systems", law: "AI Act Arts 6–49, Annex III",
+    kind: "Legal",
+    status: function (a) { return a.eu && has(a, "highrisk") ? "applies" : null; },
+    why: "You use or provide AI in an Annex III area (employment, credit, education, essential services, biometrics and others).",
+    actions: [
+      "Confirm the classification against Annex III and the Art 6(3) exceptions; document the decision",
+      "Providers: risk management, data governance, technical documentation, logging, human oversight, accuracy and robustness, conformity assessment, EU database registration",
+      "Deployers: use per instructions, assign human oversight, keep logs, inform affected people; some deployers need a fundamental-rights impact assessment",
+      "Plan now: these are long projects"
+    ],
+    dates: [["2027-12-02", "Stand-alone high-risk systems"], ["2028-08-02", "High-risk AI embedded in regulated products"]],
+    penalty: "Up to €15m or 3% of turnover",
+    sources: [["Danish Standards: Omnibus approved", "https://www.ds.dk/en/news/2026/digital-omnibus-for-ai-approved"],
+              ["Mondaq/K&L Gates: AI Omnibus in force", "https://www.mondaq.com/uk/new-technology/1825722/eu-digital-omnibus-on-ai-enters-into-force"]]
+  },
+  {
+    id: "ai-gpai", area: "AI", title: "AI Act: general-purpose AI models", law: "AI Act Arts 53–55",
+    kind: "Legal",
+    status: function (a) { return a.eu && has(a, "gpai") ? "applies" : null; },
+    why: "You provide a general-purpose AI model.",
+    actions: [
+      "Keep technical documentation and give downstream providers the information they need",
+      "Have a copyright policy and publish a summary of training content",
+      "If the model has systemic risk: evaluations, adversarial testing, incident reporting, cybersecurity",
+      "Fine-tuning someone else's model may or may not make you a provider; check the Commission's guidelines"
+    ],
+    dates: [["2025-08-02", "GPAI obligations apply"]],
+    penalty: "Up to €15m or 3% of turnover",
+    sources: [["Aguardic: GPAI obligations live since Aug 2025", "https://www.aguardic.com/blog/eu-ai-act-article-50-august-2-readiness"]]
+  },
+  {
+    id: "nis2-pl", area: "Security", title: "NIS2 in Poland (KSC Act)", law: "Amended Act on the National Cybersecurity System (Dz.U. 2026 poz. 252), implementing Directive (EU) 2022/2555",
+    kind: "Legal",
+    status: function (a) {
+      if (!a.eu || !a.nis2 || a.nis2 === "none") return null;
+      if (!a.pl) return null;
+      if (atLeastMedium(a)) return "applies";
+      return a.nis2 === "digital_infra" ? "check" : null;
+    },
+    why: "You are a medium or larger business in a NIS2 sector, established in Poland. (DNS, domain registries and trust services can be in scope at any size.)",
+    actions: [
+      "Self-identify as an essential or important entity and document the analysis",
+      "Register in the KSC list (wykaz-ksc.gov.pl). The first deadline was 3 Oct 2026; register now if you missed it or have just come into scope",
+      "By 3 April 2027: information security management system, risk assessment, incident handling, business continuity, supply-chain security, MFA and encryption, management training",
+      "Report significant incidents: early warning in 24 hours, notification in 72 hours",
+      "Management is personally accountable: record board decisions and training"
+    ],
+    dates: [["2026-04-03", "In force"], ["2026-10-03", "Registration deadline (entities in scope on 3 Apr 2026)"], ["2027-04-03", "Core duties due"], ["2028-04-03", "Most fines can be imposed"]],
+    penalty: "Up to €10m or 2% of turnover; PLN 100m for serious harm; fines can hit the head of the entity",
+    sources: [["KPMG: NIS2 implemented in Poland", "https://kpmg.com/pl/en/insights/law/legal-alert-the-nis2-directive-implemented-in-poland-new-cybersecurity-obligations-for-entrepreneurs.html"],
+              ["Grant Thornton: after the registration deadline", "https://grantthornton.pl/publikacja/minal-termin-wpisu-do-wykazu-ksc-co-dalej-i-jakie-sa-konsekwencje-dla-podmiotow-objetych-nis2/"],
+              ["trans.info: KSC dates", "https://trans.info/pl/nis2-do-3-pazdziernika-500292"],
+              ["gov.pl: KSC register", "https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-ksc---wpis-do-wykazu-ksc-otwiera-dostep-do-platformy-s46-cyber-hub"]],
+    note: "Size test (from the directive): medium = 50+ staff, or turnover and balance sheet above €10m. SaaS counts as 'cloud computing' in many readings; get a legal check."
+  },
+  {
+    id: "nis2-eu", area: "Security", title: "NIS2 in another EU country", law: "Directive (EU) 2022/2555 as transposed where you are established",
+    kind: "Legal",
+    status: function (a) {
+      if (!a.eu || !a.nis2 || a.nis2 === "none" || a.pl) return null;
+      return atLeastMedium(a) || a.nis2 === "digital_infra" ? "check" : null;
+    },
+    why: "You are in a NIS2 sector but not established in Poland. The national law where you have your main establishment applies.",
+    actions: [
+      "Check the NIS2 transposition status and registration portal in your country",
+      "Expect the same core duties: risk management, incident reporting (24h/72h), supply-chain security, management accountability"
+    ],
+    dates: [],
+    penalty: "Up to €10m or 2% (essential) / €7m or 1.4% (important), per the directive",
+    sources: [["nisd2.eu: NIS2 status tracker", "https://nisd2.eu/en/wiki/timelines-and-status/nis2-status-poland"]],
+    note: "Fine caps are from the directive text, from memory."
+  },
+  {
+    id: "supply-chain", area: "Security", title: "Security demands from regulated customers", law: "Customers' duties under NIS2 (supply-chain security) and DORA (ICT third-party risk)",
+    kind: "Practice",
+    status: function (a) { return a.eu && a.regulatedCustomers && (a.audience === "b2b" || a.audience === "both") ? "applies" : null; },
+    why: "Your customers are regulated and must pass security requirements on to suppliers.",
+    actions: [
+      "Expect security questionnaires, audit rights and incident-notification clauses in contracts",
+      "Prepare a security pack: policies, architecture overview, sub-processor list, pen-test summary, incident process",
+      "Consider ISO 27001 (or SOC 2 for US-facing deals) once deal size justifies it",
+      "For financial-sector customers, DORA requires specific contract terms with ICT providers (in force since 17 Jan 2025, from memory)"
+    ],
+    dates: [],
+    penalty: "Lost deals rather than fines",
+    sources: [["CMS: NIS2 and the supply chain", "https://cms.law/en/pol/legal-updates/cybersecurity-in-the-supply-chain-what-nis2-changes-in-poland"]],
+    note: "A market expectation driven by your customers' legal duties, not a duty on you directly."
+  },
+  {
+    id: "ksef", area: "Tax", title: "KSeF mandatory e-invoicing", law: "Polish VAT Act (KSeF), art. 106ni",
+    kind: "Legal",
+    status: function (a) { return a.pl && a.plVat ? "applies" : null; },
+    why: "You issue invoices as a Polish VAT taxpayer.",
+    actions: [
+      "Issue and receive B2B invoices through KSeF (structured FA XML), via your invoicing tool or accountant",
+      "Set up KSeF permissions and authentication for whoever issues invoices",
+      "Write an offline/fallback procedure for KSeF outages",
+      "Penalties: up to 100% of the VAT on an invoice issued outside KSeF (18.7% of the amount if no VAT)"
+    ],
+    dates: [["2026-04-01", "Mandatory for most taxpayers"], ["2027-01-01", "Administrative penalties start (deferral to end of 2027 proposed, not yet law)"]],
+    penalty: "Up to 100% of VAT on the invoice; fiscal-penal liability already applies",
+    sources: [["EY: KSeF signed into law", "https://taxnews.ey.com/news/2025-1815"],
+              ["KPMG: proposed penalty deferral", "https://kpmg.com/pl/pl/wiedza/podatki/alert-podatkowy-przedluzenie-odroczenia-kar-za-bledy-w-stosowaniu-ksef-do-konca-2027-r.html"],
+              ["jpk.info.pl: KSeF penalties", "https://jpk.info.pl/aktualnosci/2024/ksef-przesuniety"]]
+  },
+  {
+    id: "whistleblower", area: "Employment", title: "Whistleblower procedure", law: "Polish Whistleblower Protection Act of 14 June 2024 (Dz.U. 2024 poz. 928)",
+    kind: "Legal",
+    status: function (a) { return a.pl && a.people50 ? "applies" : null; },
+    why: "50 or more people work for your Polish business (contractors count).",
+    actions: [
+      "Adopt an internal reporting procedure after consulting staff; it takes effect 7 days after you announce it",
+      "Provide a confidential reporting channel and name who handles reports",
+      "Acknowledge reports within 7 days and give feedback within 3 months",
+      "Keep a register of reports; protect whistleblowers from retaliation",
+      "Re-check headcount on 1 January and 1 July each year"
+    ],
+    dates: [["2024-09-25", "In force"]],
+    penalty: "Fines, restriction of liberty or imprisonment for obstruction or retaliation",
+    sources: [["podatnik.info: scope", "https://www.podatnik.info/publikacje/ustawa-o-sygnalistach-nowe-standardy-ochrony-i-obowiazki-dla-firm,645158"],
+              ["fillup: headcount dates", "https://www.fillup.pl/kanalksiegowy24/cms/att/ebooks/ochrona_sygnalistow/ebook_sygnalisci_09.pdf"]],
+    note: "AML-obliged businesses must have a procedure regardless of headcount."
+  }
+];
+
+if (typeof module !== "undefined") {
+  module.exports = { RULES: RULES, QUESTIONS: QUESTIONS, EXAMPLE_PROFILE: EXAMPLE_PROFILE, RULES_AS_OF: RULES_AS_OF };
+}
+
+// Documents each obligation typically requires you to produce (for the compliance plan).
+var RULE_DOCS = {
+  "gdpr": ["Privacy notice", "Record of processing activities", "Processor and DPA register", "Retention schedule", "Data-subject request procedure", "Breach response procedure"],
+  "gdpr-risk": ["Data Protection Impact Assessment (DPIA)", "DPO necessity assessment"],
+  "cookies": ["Cookie notice", "Consent banner configuration", "Consent records"],
+  "marketing": ["Marketing consent wording and records", "Unsubscribe process"],
+  "consumer": ["Terms of sale", "Pre-contract information page", "Withdrawal function and confirmation email", "Complaints procedure"],
+  "pl-eservices": ["Regulamin (terms of electronic service)"],
+  "eaa": ["Accessibility statement", "WCAG 2.1 AA audit report"],
+  "dsa": ["Terms with content rules", "Notice-and-action form", "Statement-of-reasons template", "Point-of-contact page"],
+  "data-act-cloud": ["Switching and exit clauses", "Data export documentation"],
+  "data-act-iot": ["Data access information sheet", "Third-party data sharing terms"],
+  "cra": ["Vulnerability disclosure policy", "Vulnerability and incident reporting procedure", "Software bill of materials (SBOM)", "Technical documentation", "EU declaration of conformity"],
+  "pld": ["Release and testing records", "Security update policy"],
+  "ai-literacy": ["AI use register", "AI literacy training log"],
+  "ai-transparency": ["AI disclosure texts", "Content marking approach"],
+  "ai-highrisk": ["High-risk classification memo", "Risk management file", "Technical documentation", "Human oversight procedure"],
+  "ai-gpai": ["Model documentation", "Copyright policy", "Training content summary"],
+  "nis2-pl": ["Self-identification memo", "KSC registration confirmation", "Information security policies (ISMS)", "Risk assessment", "Incident response plan", "Board training records"],
+  "nis2-eu": ["NIS2 applicability memo for your country"],
+  "supply-chain": ["Security pack for customers", "Sub-processor list"],
+  "ksef": ["KSeF permissions list", "KSeF fallback procedure"],
+  "whistleblower": ["Internal reporting procedure", "Report register", "Staff consultation record"]
+};
+if (typeof module !== "undefined") { module.exports.RULE_DOCS = RULE_DOCS; }
+
+// Site structure and security controls for the Project Compliance Check.
+// Touchpoints reference rule ids (from rules.js) or security control ids ("sec:*").
+// A touchpoint is shown only if its rule is triggered and not marked "Not applicable",
+// or its security control applies to the project and is not marked N/A.
+
+var SITE_GROUPS = ["Public website", "Sign-up and account", "Core app", "Billing", "Legal and trust pages", "Emails and notifications", "Back office"];
+
+function _ai(a, k) { return Array.isArray(a.ai) && a.ai.indexOf(k) !== -1; }
+
+var PAGE_LIBRARY = [
+  // Public website
+  { id: "home", group: "Public website", name: "Home / landing page", when: function () { return true; }, touch: [
+    ["cookies", "Consent banner shown before any analytics or ad tags load; 'Reject all' as easy as 'Accept all'"],
+    ["gdpr", "Footer links to privacy notice and terms on every page"],
+    ["eaa", "Accessible navigation, contrast and keyboard use (WCAG 2.1 AA)"],
+    ["ai-transparency", "If marketing images or text are AI-generated deepfakes, label them"]] },
+  { id: "pricing", group: "Public website", name: "Pricing", when: function (a) { return a.sellsOnline || a.saas; }, touch: [
+    ["consumer", "Prices include VAT for consumers; renewal period, cancellation and trial terms stated"],
+    ["data-act-cloud", "State switching terms and any (cost-based) exit fees"]] },
+  { id: "contact", group: "Public website", name: "Contact and support", when: function () { return true; }, touch: [
+    ["gdpr", "Short privacy notice at the contact form; collect only what's needed"],
+    ["consumer", "Trader identity, address and email visible"],
+    ["eaa", "Support channel usable with assistive technology"],
+    ["dsa", "Single point of contact for authorities and users"]] },
+
+  // Sign-up and account
+  { id: "signup", group: "Sign-up and account", name: "Sign-up", when: function (a) { return a.personal; }, touch: [
+    ["gdpr", "Link to the privacy notice; explain the lawful basis in plain words"],
+    ["marketing", "Separate, unticked opt-in for marketing messages"],
+    ["gdpr-risk", "Age gate or parental consent if children may sign up; explicit consent for special-category data"],
+    ["pl-eservices", "Regulamin presented and accepted before the account is created"],
+    ["consumer", "Terms accepted with a clear checkbox and stored with a timestamp"],
+    ["sec:auth", "Strong password rules, breached-password check, optional MFA"],
+    ["sec:abuse", "Rate limiting and bot protection on sign-up"]] },
+  { id: "login", group: "Sign-up and account", name: "Log-in and password reset", when: function (a) { return a.personal; }, touch: [
+    ["sec:auth", "Rate-limit attempts, generic error messages, secure session cookies, MFA"],
+    ["sec:logging", "Log successful and failed log-ins; alert on spikes"]] },
+  { id: "settings", group: "Sign-up and account", name: "Account and privacy settings", when: function (a) { return a.personal; }, touch: [
+    ["gdpr", "Self-service data export and account deletion; correct profile data"],
+    ["marketing", "Withdraw marketing consent per channel"],
+    ["cookies", "'Cookie settings' to change consent at any time"],
+    ["sec:retention", "Account deletion removes or anonymises personal data on a schedule"]] },
+
+  // Core app (generic; replaced by product-specific pages when you add them)
+  { id: "dashboard", group: "Core app", name: "Main app workspace", core: true, when: function () { return true; }, touch: [
+    ["gdpr", "Collect only data the feature needs; show the purpose where you collect it"],
+    ["sec:access", "Server-side authorisation on every request; users only see their own or their tenant's data"]] },
+  { id: "ugc", group: "Core app", name: "User uploads and content", core: true, when: function (a) { return a.hosting; }, touch: [
+    ["dsa", "'Report content' option for notice-and-action, with statement of reasons when you act"],
+    ["gdpr", "Uploads may hold third parties' personal data: set retention and access rules"],
+    ["sec:upload", "Validate type and size, scan for malware, store privately, strip metadata"]] },
+  { id: "public", group: "Core app", name: "Public profiles, feed or marketplace", core: true, when: function (a) { return a.publicPlatform; }, touch: [
+    ["dsa", "Content rules, moderation, complaint handling (if not micro/small), trader traceability for marketplaces"],
+    ["sec:abuse", "Spam, fraud and abuse controls"]] },
+  { id: "aichat", group: "Core app", name: "AI assistant or chat", core: true, when: function (a) { return _ai(a, "interact"); }, touch: [
+    ["ai-transparency", "Tell users they're talking to an AI before or at the start of the chat"],
+    ["gdpr", "DPA with the model provider; switch off training on your data; tell users what's sent"],
+    ["ai-literacy", "Record the model and purpose in your AI use register"],
+    ["sec:llm", "Prompt-injection safeguards; treat model output as untrusted; usage limits"]] },
+  { id: "aigen", group: "Core app", name: "AI-generated content", core: true, when: function (a) { return _ai(a, "generate"); }, touch: [
+    ["ai-transparency", "Machine-readable marking of generated media; visible label where required"],
+    ["sec:llm", "Filter and validate output before it is shown or stored"]] },
+  { id: "aidecision", group: "Core app", name: "AI-assisted decisions", core: true, when: function (a) { return _ai(a, "highrisk"); }, touch: [
+    ["ai-highrisk", "Human review before decisions; inform affected people; keep logs"],
+    ["gdpr-risk", "DPIA; right not to be subject to solely automated decisions (GDPR Art 22)"]] },
+  { id: "export", group: "Core app", name: "Data export and integrations", core: true, when: function (a) { return a.saas; }, touch: [
+    ["data-act-cloud", "Full export of customer data in a usable, documented format"],
+    ["gdpr", "Data portability for personal data"],
+    ["sec:access", "Scoped API keys and OAuth tokens; revoke on request"]] },
+
+  // Billing
+  { id: "checkout", group: "Billing", name: "Checkout", when: function (a) { return a.sellsOnline; }, touch: [
+    ["consumer", "Pre-contract information, total price, and an 'order with obligation to pay' button"],
+    ["consumer", "For digital services: consent to start now and acknowledgement of losing the withdrawal right where applicable"],
+    ["eaa", "Accessible checkout and payment flow"],
+    ["sec:payments", "Hosted checkout; verify webhook signatures; never store card numbers"]] },
+  { id: "subscription", group: "Billing", name: "Subscription and orders", when: function (a) { return a.sellsOnline; }, touch: [
+    ["consumer", "Always-available 'withdraw from contract here' function with two-step confirmation"],
+    ["consumer", "Cancel the subscription as easily as you signed up"]] },
+  { id: "invoices", group: "Billing", name: "Invoices", when: function (a) { return a.sellsOnline || a.plVat; }, touch: [
+    ["ksef", "B2B invoices issued through KSeF; KSeF number stored with the invoice"]] },
+
+  // Legal and trust pages
+  { id: "privacy", group: "Legal and trust pages", name: "Privacy notice", when: function (a) { return a.personal; }, touch: [
+    ["gdpr", "Who you are, purposes, lawful bases, recipients, transfers, retention, rights, UODO complaint right"]] },
+  { id: "cookiepage", group: "Legal and trust pages", name: "Cookie notice and settings", when: function (a) { return a.cookies; }, touch: [
+    ["cookies", "List of cookies and SDKs with purpose and lifetime; link to change consent"]] },
+  { id: "terms", group: "Legal and trust pages", name: "Terms of service / regulamin", when: function () { return true; }, touch: [
+    ["pl-eservices", "Regulamin: service types, technical requirements, illegal-content ban, complaints"],
+    ["consumer", "Consumer terms: withdrawal, complaints, renewal and cancellation"],
+    ["dsa", "Content moderation rules and tools explained"],
+    ["data-act-cloud", "Switching and exit clauses"]] },
+  { id: "a11y", group: "Legal and trust pages", name: "Accessibility statement", when: function (a) { return a.sellsOnline; }, touch: [
+    ["eaa", "How the service meets accessibility requirements and how to report problems"]] },
+  { id: "aipage", group: "Legal and trust pages", name: "How we use AI", when: function (a) { return Array.isArray(a.ai) && a.ai.length > 0; }, touch: [
+    ["ai-transparency", "Which features use AI, which models, and how outputs are labelled"],
+    ["ai-literacy", "Optional but useful: shows your AI governance"]] },
+  { id: "security", group: "Legal and trust pages", name: "Security and vulnerability disclosure", when: function () { return true; }, touch: [
+    ["sec:vdp", "security.txt (RFC 9116) and a page explaining how to report vulnerabilities"],
+    ["cra", "Coordinated vulnerability disclosure policy and support period"],
+    ["supply-chain", "Security overview for customers' due diligence"]] },
+  { id: "subprocessors", group: "Legal and trust pages", name: "Sub-processor list", when: function (a) { return a.personal && (a.audience !== "b2c"); }, touch: [
+    ["gdpr", "Processors you use, their location and purpose; notice of changes"],
+    ["supply-chain", "Expected by business customers during procurement"]] },
+
+  // Emails and notifications
+  { id: "txemail", group: "Emails and notifications", name: "Transactional emails", when: function (a) { return a.personal; }, touch: [
+    ["marketing", "Keep promotional content out of service emails"],
+    ["consumer", "Order confirmation on a durable medium; withdrawal confirmation"]] },
+  { id: "newsletter", group: "Emails and notifications", name: "Newsletter and marketing", when: function (a) { return a.marketing; }, touch: [
+    ["marketing", "Send only to people who opted in; one-click unsubscribe in every message"]] },
+  { id: "incidentcomms", group: "Emails and notifications", name: "Security and breach notices", when: function (a) { return a.personal; }, touch: [
+    ["gdpr", "Template to tell affected users about a high-risk breach"],
+    ["cra", "Notify users about actively exploited vulnerabilities and fixes"]] },
+
+  // Back office
+  { id: "admin", group: "Back office", name: "Admin panel", when: function () { return true; }, touch: [
+    ["sec:admin", "SSO with MFA, least privilege, every admin action logged"],
+    ["gdpr", "Tools to handle access, deletion and correction requests within one month"]] },
+  { id: "moderation", group: "Back office", name: "Moderation queue", when: function (a) { return a.hosting; }, touch: [
+    ["dsa", "Handle notices, record decisions, send statements of reasons; report serious crimes"]] },
+  { id: "runbook", group: "Back office", name: "Incident response runbook", when: function () { return true; }, touch: [
+    ["sec:incident", "Who does what, contacts, evidence preservation"],
+    ["gdpr", "72-hour notification to UODO where required"],
+    ["nis2-pl", "24-hour early warning and 72-hour notification to CSIRT"],
+    ["cra", "24-hour early warning to ENISA's Single Reporting Platform"]] },
+  { id: "whistle", group: "Back office", name: "Whistleblower channel", when: function (a) { return a.people50; }, touch: [
+    ["whistleblower", "Confidential channel, 7-day acknowledgement, 3-month feedback, register"]] },
+  { id: "release", group: "Back office", name: "Release and update pipeline", when: function (a) { return a.distributed || a.connected; }, touch: [
+    ["cra", "SBOM per release; security updates for the declared support period"],
+    ["pld", "Keep release and test records"],
+    ["sec:updates", "Signed updates delivered separately from feature updates"]] }
+];
+
+// Features Claude (or you) can tag product-specific pages with.
+var PAGE_FEATURES = [
+  ["personal", "Shows or collects personal data"],
+  ["sensitive", "Health, biometric, children's or other sensitive data"],
+  ["uploads", "Users upload files or write content"],
+  ["publicContent", "Content is visible to other users or the public"],
+  ["aiChat", "AI chats with the user"],
+  ["aiGenerate", "AI generates content shown to people"],
+  ["aiDecision", "AI informs decisions about people"],
+  ["payments", "Takes payments or changes a subscription"],
+  ["export", "Exports data or connects to other services"]
+];
+var FEATURE_TOUCH = {
+  personal: [["gdpr", "Collect only what this screen needs; show the purpose"], ["sec:access", "Check the user may see each record (no IDOR)"]],
+  sensitive: [["gdpr-risk", "Covered by the DPIA; explicit consent where needed"], ["sec:transport", "Extra encryption and access logging for this data"]],
+  uploads: [["dsa", "'Report content' option; statement of reasons when you act"], ["sec:upload", "Validate, scan and store uploads privately"], ["gdpr", "Retention rule for uploaded files"]],
+  publicContent: [["dsa", "Content rules and moderation for what others can see"], ["sec:abuse", "Spam and abuse controls"]],
+  aiChat: [["ai-transparency", "Tell users they're talking to an AI"], ["gdpr", "DPA with the model provider; no training on user data"], ["sec:llm", "Prompt-injection and output-handling safeguards"]],
+  aiGenerate: [["ai-transparency", "Mark AI-generated output"], ["sec:llm", "Validate output before showing or storing it"]],
+  aiDecision: [["ai-highrisk", "Human oversight and information for affected people"], ["gdpr-risk", "GDPR Art 22 safeguards for automated decisions"]],
+  payments: [["consumer", "Price, renewal and withdrawal information before payment"], ["sec:payments", "Hosted checkout; verify webhooks"]],
+  export: [["data-act-cloud", "Usable export format"], ["gdpr", "Data portability"], ["sec:access", "Scoped tokens for integrations"]]
+};
+
+var SEC_PRIORITY = { launch: "Before launch", scale: "Before scaling", mature: "As you mature" };
+var SEC_REFS = {};   // Third-party references removed: only official government and EU sources are linked (see SEC_LEARN).
+
+// Plain-language background for each security control, with official government / EU sources only.
+var GOV = {
+  // EU law (official texts)
+  gdpr: ["GDPR, Article 32 (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2016/679/oj"],
+  cra: ["Cyber Resilience Act (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"],
+  aiact: ["AI Act (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"],
+  nis2: ["NIS2 Directive (EUR-Lex)", "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"],
+  pld: ["Product Liability Directive (EUR-Lex)", "https://eur-lex.europa.eu/eli/dir/2024/2853/oj"],
+  dsa: ["Digital Services Act (EUR-Lex)", "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"],
+  // European Commission policy pages (plain-language summaries)
+  ecCra: ["European Commission: Cyber Resilience Act", "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"],
+  ecAi: ["European Commission: AI Act", "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"],
+  ecNis2: ["European Commission: NIS2 Directive", "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive"],
+  ecDsa: ["European Commission: Digital Services Act", "https://digital-strategy.ec.europa.eu/en/policies/digital-services-act-package"],
+  // EU agencies and bodies
+  enisa: ["ENISA, EU Agency for Cybersecurity", "https://www.enisa.europa.eu/"],
+  enisaPubs: ["ENISA publications and guidance", "https://www.enisa.europa.eu/publications"],
+  edpb: ["European Data Protection Board", "https://www.edpb.europa.eu/"],
+  // EU member-state authorities
+  uodo: ["UODO, Polish data protection authority", "https://uodo.gov.pl/"],
+  certpl: ["CERT Polska, national CSIRT (Poland)", "https://cert.pl/en/"],
+  plDigital: ["Polish Ministry of Digital Affairs", "https://www.gov.pl/web/cyfryzacja"],
+  bsi: ["BSI IT-Grundschutz, Federal Office for Information Security (Germany)", "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html"],
+  anssi: ["ANSSI, National Cybersecurity Agency (France)", "https://cyber.gouv.fr/en"]
+};
+var SEC_LEARN = {
+  "sec:auth": { text: ["Accounts are the front door. Most break-ins start with a stolen, reused or guessed password, so store passwords with a slow hash, refuse ones already leaked in breaches, and offer a second factor.", "Short, well-protected sessions limit the damage when a laptop or phone is lost."], src: ["bsi","anssi"] },
+  "sec:access": { text: ["Broken access control is the most common serious web flaw: someone changes an ID in a link and sees another customer's data.", "Check permissions on the server for every request, never only by hiding buttons in the interface. For a multi-customer app, every database query should be scoped to the signed-in customer."], src: ["gdpr","bsi"] },
+  "sec:transport": { text: ["Encryption protects data while it travels over networks and while it sits on disks and in backups. If a database copy or a laptop goes missing, encrypted data is far less harmful.", "GDPR names encryption as an example of an appropriate security measure."], src: ["gdpr","edpb"] },
+  "sec:secrets": { text: ["API keys, database passwords and tokens committed to code get copied, leaked and scraped by bots within minutes of a public push.", "Keep them in your platform's secret store, give each one only the access it needs, and rotate them when someone leaves or a leak is suspected."], src: ["bsi","anssi"] },
+  "sec:input": { text: ["Anything a user types or uploads is untrusted. When it reaches a database query, a web page or a command unchecked, attackers can read data or run code (injection, cross-site scripting).", "Use frameworks that escape output by default, parameterised queries and a Content Security Policy."], src: ["certpl","bsi"] },
+  "sec:deps": { text: ["Most of your app is other people's packages. Known vulnerabilities in them are one of the most common ways in, and attackers also publish malicious look-alike packages.", "For installed software, the Cyber Resilience Act asks you to know your components (an SBOM) and fix vulnerabilities in them."], src: ["cra","ecCra"] },
+  "sec:logging": { text: ["Without logs you cannot tell whether a breach happened, what was taken, or whom to notify within GDPR's 72 hours.", "Log sign-ins, admin actions and access to personal data; keep passwords, tokens and unnecessary personal data out of the logs."], src: ["uodo","bsi"] },
+  "sec:backup": { text: ["Ransomware, bugs and mistakes delete data. Backups only count if they are out of reach of the systems they protect and you have recently restored one to prove it works.", "Decide in advance how much data you can afford to lose and how long you can be down."], src: ["bsi","certpl"] },
+  "sec:incident": { text: ["When something goes wrong, legal clocks start: 72 hours to notify the data protection authority under GDPR, and a 24-hour early warning under NIS2 and the Cyber Resilience Act where they apply.", "A one-page plan agreed in advance (who decides, who to call, how to keep evidence) saves those hours."], src: ["uodo","certpl","nis2"] },
+  "sec:vdp": { text: ["People who find a bug in your product need a safe way to tell you instead of posting it publicly. A security.txt file and a short disclosure page give them that.", "The Cyber Resilience Act requires a vulnerability-handling process for software people install."], src: ["cra","certpl"] },
+  "sec:admin": { text: ["Admin accounts on your app, cloud console, code hosting and email reach everything, so they are the main target.", "Single sign-on with a second factor, separate production access and removing access on the day someone leaves close the easiest routes in."], src: ["bsi","anssi"] },
+  "sec:retention": { text: ["Data you no longer hold cannot leak. GDPR lets you keep personal data only as long as you need it for the purpose you collected it.", "Scheduled deletion jobs make that true in practice; write down what stays in backups and for how long."], src: ["gdpr","edpb","uodo"] },
+  "sec:upload": { text: ["Uploaded files can carry malware, be large enough to take the service down, or reveal more than the user meant, such as the GPS location stored in a photo.", "Accept only the file types you need, scan them, store them privately and share them through short-lived links."], src: ["certpl","bsi"] },
+  "sec:payments": { text: ["Handling card numbers yourself brings heavy card-industry security requirements. A hosted checkout from your payment provider keeps card data off your servers.", "Verifying webhook signatures stops forged 'payment succeeded' messages from unlocking paid features."], src: ["certpl","enisaPubs"] },
+  "sec:llm": { text: ["Language models can be steered by instructions hidden in user input, web pages or documents (prompt injection), and they can produce wrong or harmful output.", "Treat model output as untrusted, give AI features the least access possible, keep secrets out of prompts, and switch off provider training on your users' data."], src: ["aiact","ecAi"] },
+  "sec:updates": { text: ["Installed software stays vulnerable until people update it. The Cyber Resilience Act requires security updates for the support period you declare.", "Under the new Product Liability Directive, failing to fix known vulnerabilities can make your software count as defective."], src: ["cra","pld"] },
+  "sec:abuse": { text: ["Open sign-up, posting and checkout attract bots: fake accounts, spam, scraping and card testing.", "Rate limits per user and per IP, plus monitoring, keep costs down and the platform usable. Hosting services also have notice-and-action duties under the Digital Services Act."], src: ["dsa","ecDsa"] },
+  "sec:sdlc": { text: ["Building security in costs far less than fixing it after release.", "Code review for every change, automated scanning in your pipeline and a quick threat model for features that touch data, money or AI catch most problems early."], src: ["cra","enisaPubs"] },
+  "sec:vendors": { text: ["Your hosting, email, analytics and AI providers handle your users' data. GDPR makes you responsible for choosing processors that protect it and signing agreements with them.", "NIS2 adds supply-chain security duties for regulated businesses and their suppliers."], src: ["gdpr","nis2","edpb"] },
+  "sec:isms": { text: ["A security management system is the written, repeatable version of these controls: policies, a risk register, training and a yearly review.", "Regulated customers and NIS2 expect one; ISO 27001 is the common certificate that proves it."], src: ["nis2","ecNis2","enisa"] },
+  "sec:pentest": { text: ["An independent tester attacks your app the way a criminal would and finds what your own reviews miss.", "Test before major launches and after big changes, then retest once the findings are fixed."], src: ["enisaPubs","bsi"] }
+};
+
+var SECURITY_CONTROLS = [
+  { id: "sec:auth", title: "Authentication and sessions", priority: "launch", when: function (a) { return a.personal || a.saas; },
+    what: ["Hash passwords with Argon2id or bcrypt; check against breached-password lists", "Offer MFA to users; require it for admins", "Rate-limit log-in, sign-up and password reset", "Session cookies: HttpOnly, Secure, SameSite; rotate on log-in; expire idle sessions"],
+    supports: ["gdpr", "nis2-pl"], refs: ["asvs", "top10"] },
+  { id: "sec:access", title: "Access control and tenant isolation", priority: "launch", when: function () { return true; },
+    what: ["Deny by default; check authorisation server-side on every request", "Scope every query by user or tenant ID", "Automated tests for IDOR and privilege escalation", "Block server-side requests to internal addresses (SSRF)"],
+    supports: ["gdpr"], refs: ["top10", "asvs"] },
+  { id: "sec:transport", title: "Encryption in transit and at rest", priority: "launch", when: function () { return true; },
+    what: ["TLS everywhere with HSTS", "Encrypt databases, file storage and backups at rest", "Keys in a managed KMS, not in code"],
+    supports: ["gdpr", "nis2-pl"], refs: ["asvs"] },
+  { id: "sec:secrets", title: "Secrets management", priority: "launch", when: function () { return true; },
+    what: ["No secrets in the repository; enable secret scanning", "Store secrets in a vault or the platform's secret store", "Least-privilege API keys; rotate after staff changes or leaks"],
+    supports: ["nis2-pl"], refs: ["asvs"] },
+  { id: "sec:input", title: "Input handling and web hardening", priority: "launch", when: function () { return true; },
+    what: ["Parameterised queries and an ORM; no string-built SQL", "Output encoding and a Content Security Policy", "CSRF protection; security headers", "Safe error handling: no stack traces to users"],
+    supports: ["gdpr"], refs: ["top10", "asvs"] },
+  { id: "sec:deps", title: "Dependencies and software supply chain", priority: "launch", when: function () { return true; },
+    what: ["Lockfiles and pinned versions", "Automated dependency updates and vulnerability scanning (SCA)", "Generate an SBOM in CI", "Review new packages before adding them"],
+    supports: ["cra", "supply-chain", "pld"], refs: ["top10"] },
+  { id: "sec:logging", title: "Logging, monitoring and alerting", priority: "launch", when: function () { return true; },
+    what: ["Log authentication, admin actions and access to personal data", "Keep secrets and unnecessary personal data out of logs", "Alerts for suspicious activity and errors", "Set log retention"],
+    supports: ["gdpr", "nis2-pl", "cra"], refs: ["top10"] },
+  { id: "sec:backup", title: "Backups and recovery", priority: "launch", when: function () { return true; },
+    what: ["Automated, encrypted, off-site backups", "Test a restore at least quarterly", "Decide acceptable data loss and downtime (RPO/RTO)"],
+    supports: ["gdpr", "nis2-pl"], refs: ["asvs"] },
+  { id: "sec:incident", title: "Incident response and breach notification", priority: "launch", when: function () { return true; },
+    what: ["One-page runbook: who decides, who to call, how to preserve evidence", "Notification clocks: GDPR 72 h, NIS2 24 h / 72 h, CRA 24 h where they apply", "Breach register, including breaches you didn't have to report"],
+    supports: ["gdpr", "nis2-pl", "cra"], refs: [] },
+  { id: "sec:vdp", title: "Vulnerability disclosure", priority: "launch", when: function () { return true; },
+    what: ["Publish /.well-known/security.txt (RFC 9116) with a security contact", "Triage reports within a set time; fix and tell affected users", "Track vulnerabilities to closure"],
+    supports: ["cra", "pld"], refs: [] },
+  { id: "sec:admin", title: "Admin and internal access", priority: "launch", when: function () { return true; },
+    what: ["SSO with MFA on admin panel, cloud console, code hosting and email", "Least privilege; separate production access", "Remove access the day someone leaves"],
+    supports: ["nis2-pl", "gdpr"], refs: ["asvs"] },
+  { id: "sec:retention", title: "Data minimisation and deletion", priority: "launch", when: function (a) { return a.personal; },
+    what: ["Collect only what each feature needs", "Scheduled deletion jobs that match your retention schedule", "Account deletion removes or anonymises data; document what stays in backups and for how long"],
+    supports: ["gdpr"], refs: [] },
+  { id: "sec:upload", title: "File upload safety", priority: "launch", when: function (a) { return a.hosting; },
+    what: ["Allow-list file types; limit size", "Malware scanning", "Private storage with short-lived signed URLs", "Strip metadata such as photo GPS data"],
+    supports: ["dsa", "gdpr"], refs: ["asvs"] },
+  { id: "sec:payments", title: "Payments", priority: "launch", when: function (a) { return a.sellsOnline; },
+    what: ["Use a hosted checkout (Stripe, PayU, Przelewy24) so card data never touches your servers", "Verify webhook signatures; make handlers idempotent", "Monitor for card-testing fraud"],
+    supports: ["consumer"], refs: [] },
+  { id: "sec:llm", title: "AI and LLM safeguards", priority: "launch", when: function (a) { return _ai(a, "interact") || _ai(a, "generate") || _ai(a, "highrisk"); },
+    what: ["Treat model output as untrusted input: validate before use, never execute it directly", "Defend against prompt injection: separate instructions from user data; give tools the least permission", "No secrets in system prompts; redact personal data you don't need to send", "Turn off provider training on your data; set usage and cost limits"],
+    supports: ["ai-transparency", "gdpr"], refs: ["llm"] },
+  { id: "sec:updates", title: "Security updates for shipped software", priority: "launch", when: function (a) { return a.distributed || a.connected; },
+    what: ["Signed updates; automatic updates on by default", "Security fixes shipped separately from features where possible", "Publish the support period"],
+    supports: ["cra", "pld"], refs: [] },
+  { id: "sec:abuse", title: "Abuse and bot protection", priority: "scale", when: function (a) { return a.hosting || a.publicPlatform || a.sellsOnline; },
+    what: ["Rate limits per user and IP", "CAPTCHA or proof-of-work on sign-up when abuse appears", "Fraud and spam monitoring"],
+    supports: ["dsa"], refs: [] },
+  { id: "sec:sdlc", title: "Secure development process", priority: "scale", when: function () { return true; },
+    what: ["Code review for every change", "Static analysis (SAST) in CI", "Quick threat model for new features that touch data, money or AI"],
+    supports: ["cra", "pld", "nis2-pl"], refs: ["asvs"] },
+  { id: "sec:vendors", title: "Vendor and sub-processor management", priority: "scale", when: function () { return true; },
+    what: ["Keep a list of vendors with data access, their region and DPA status", "Basic security review of critical vendors", "Plan for a vendor outage or exit"],
+    supports: ["gdpr", "supply-chain", "nis2-pl"], refs: [] },
+  { id: "sec:isms", title: "Security management system", priority: "scale", when: function (a) { return a.regulatedCustomers || ((a.nis2 && a.nis2 !== "none") && (a.size === "medium" || a.size === "large")); },
+    what: ["Written security policies and a risk register reviewed yearly", "Security awareness training for everyone", "Consider ISO 27001 certification"],
+    supports: ["nis2-pl", "supply-chain"], refs: [] },
+  { id: "sec:pentest", title: "Independent security testing", priority: "mature", when: function () { return true; },
+    what: ["Penetration test before major launches and at least yearly", "Retest after fixes", "Consider a bug bounty once the basics are solid"],
+    supports: ["cra", "supply-chain"], refs: ["asvs"] }
+];
+
+if (typeof module !== "undefined") {
+  module.exports = { SITE_GROUPS: SITE_GROUPS, PAGE_LIBRARY: PAGE_LIBRARY, PAGE_FEATURES: PAGE_FEATURES, FEATURE_TOUCH: FEATURE_TOUCH, SECURITY_CONTROLS: SECURITY_CONTROLS, SEC_PRIORITY: SEC_PRIORITY, SEC_REFS: SEC_REFS };
+}
+
+</script>
+<script>
+(function () {
+  var STORE = "pcc.projects.v2", OLD_STORE = "pcc.projects.v1";
+  var EXAMPLE_DESC = "A web app for Polish and German freelancers to track invoices and expenses. Users sign up with email, upload receipt photos, and an AI assistant answers questions about their numbers in a chat. Paid by consumers and small businesses at €9/month through Stripe. We use PostHog analytics and send a monthly newsletter. Two-person company registered in Warsaw, VAT-registered in Poland.";
+  var EXAMPLE_ANALYSIS = {
+    summary: "Subscription web app for freelancers in Poland and Germany with receipt uploads and an AI chat assistant.",
+    reasons: { eu: "Users in Poland and Germany", pl: "Company registered in Warsaw", size: "Two-person company", audience: "Paid by consumers and small businesses", personal: "Email sign-up and financial records", sensitive: "No special-category data mentioned", cookies: "Uses PostHog analytics", marketing: "Monthly newsletter", sellsOnline: "€9/month subscription through Stripe", hosting: "Users upload receipt photos", publicPlatform: "Uploads stay private to the user", saas: "Hosted web app", distributed: "Web app only", connected: "No hardware", ai: "AI assistant answers questions in a chat", nis2: "Not in a listed sector", regulatedCustomers: "No mention of regulated customers", plVat: "VAT-registered in Poland", people50: "Two people" },
+    confidence: { publicPlatform: "low", regulatedCustomers: "low" },
+    assumptions: ["Freelancers may act as consumers, so consumer law is treated as applying", "Receipts can contain personal data of third parties"],
+    openQuestions: ["Do you plan an app-store app later (that would bring in the Cyber Resilience Act)?", "Will the AI assistant give tax advice that users rely on?"],
+    source: "example"
+  };
+  var state = { projects: [], current: 0, step: "describe" };
+  var sampleFn = null, downloadsNs = null;
+
+  function blankProfile(base) {
+    var p = JSON.parse(JSON.stringify(base || {}));
+    QUESTIONS.forEach(function (q) {
+      if (p[q.id] === undefined) p[q.id] = q.type === "multi" ? [] : (q.type === "bool" ? false : q.options[0][0]);
+    });
+    p.name = p.name || "Untitled project";
+    p.done = p.done || {}; p.decisions = p.decisions || {}; p.edited = p.edited || {};
+    p.description = p.description || ""; p.analysis = p.analysis || null; p.sec = p.sec || {}; p.customPages = p.customPages || null;
+    return p;
+  }
+  function exampleProject() {
+    var p = blankProfile(EXAMPLE_PROFILE);
+    p.name = "Example: freelancer invoicing app"; p.description = EXAMPLE_DESC; p.analysis = JSON.parse(JSON.stringify(EXAMPLE_ANALYSIS));
+    p.customPages = [
+      { name: "Invoices", purpose: "Create, send and track invoices to clients", features: ["personal", "payments", "export"] },
+      { name: "Receipts", purpose: "Upload receipt photos and categorise expenses", features: ["personal", "uploads"] },
+      { name: "Ask your numbers", purpose: "AI chat that answers questions about income and costs", features: ["personal", "aiChat"] },
+      { name: "Reports and export", purpose: "Monthly summaries and CSV export for the accountant", features: ["personal", "export"] }];
+    return p;
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE));
+      if (s && s.projects && s.projects.length) state = s;
+      else {
+        var o = JSON.parse(localStorage.getItem(OLD_STORE));
+        if (o && o.projects && o.projects.length) state.projects = o.projects.map(function (p) { return blankProfile(p); });
+      }
+    } catch (e) {}
+    if (!state.projects.length) state.projects = [exampleProject()];
+    state.projects = state.projects.map(function (p) { return blankProfile(p); });
+    if (state.current >= state.projects.length) state.current = 0;
+    if (["describe","review","obligations","sitemap","security","plan"].indexOf(state.step) === -1) state.step = "describe";
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+  function cur() { return state.projects[state.current]; }
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(iso) { return iso ? Number(iso.slice(8)) + " " + MONTHS[Number(iso.slice(5,7)) - 1] + " " + iso.slice(0,4) : ""; }
+  function todayISO() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+  function addMonths(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0,10); }
+  function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function toast(t) { var n = document.getElementById("toast"); n.textContent = t; n.classList.add("show"); setTimeout(function () { n.classList.remove("show"); }, 2200); }
+  function answerText(q, v) {
+    if (q.type === "bool") return v ? "Yes" : "No";
+    if (q.type === "choice") { var o = q.options.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : String(v); }
+    if (!v.length) return "None";
+    return v.map(function (k) { var o = q.options.filter(function (x) { return x[0] === k; })[0]; return o ? o[1] : k; }).join("; ");
+  }
+
+  /* ---------- Rules evaluation and decisions ---------- */
+  function evaluate(p) {
+    var out = [];
+    RULES.forEach(function (r) { var s = r.status(p); if (s) out.push({ rule: r, status: s, dec: decisionFor(p, r.id, s) }); });
+    return out;
+  }
+  function decisionFor(p, id, status) {
+    var d = p.decisions[id] || {};
+    return { choice: d.choice || (status === "applies" ? "include" : "confirm"), note: d.note || "", target: d.target || "", owner: d.owner || "" };
+  }
+  function setDecision(id, field, value) {
+    var p = cur(); p.decisions[id] = p.decisions[id] || {}; p.decisions[id][field] = value; save();
+  }
+
+  /* ---------- Step 1: analyse the description ---------- */
+  function buildPrompt(desc) {
+    var qs = QUESTIONS.map(function (q) {
+      var o = { id: q.id, type: q.type, question: q.label };
+      if (q.help) o.hint = q.help;
+      if (q.options) o.options = q.options.map(function (x) { return { key: x[0], meaning: x[1] }; });
+      return o;
+    });
+    return [
+      "You fill in a fixed questionnaire for an EU and Poland compliance checker, based on a founder's description of a software product idea.",
+      "",
+      "PRODUCT DESCRIPTION:",
+      "<<<", desc, ">>>",
+      "",
+      "QUESTIONS (JSON):", JSON.stringify(qs),
+      "",
+      "Rules:",
+      "- bool questions: true or false. choice: exactly one option key. multi: an array of option keys (may be empty).",
+      "- Answer true only when the description states or clearly implies it. If unknown, pick the most likely value for a typical product like this and mark confidence \"low\".",
+      "- 'size' refers to the business behind the product; a solo founder or tiny team is \"micro\".",
+      "- 'ai': include \"use\" whenever any AI is used; add the others only if they match.",
+      "- reasons: at most 12 words each, quoting or paraphrasing the description where possible.",
+      "- Statements marked 'Assumption' or '[to confirm]' are unverified: use them, but mark those answers' confidence \"low\".",
+      "",
+      "Reply with JSON only, no prose, in exactly this shape:",
+      '{"answers":{"<id>":<value>},"reasons":{"<id>":"..."},"confidence":{"<id>":"high"|"low"},"summary":"one sentence","assumptions":["..."],"openQuestions":["questions the founder should answer to firm this up"]}'
+    ].join("\n");
+  }
+  function sanitize(raw) {
+    var a = (raw && raw.answers) || {}, out = {};
+    QUESTIONS.forEach(function (q) {
+      var v = a[q.id];
+      if (q.type === "bool") { if (typeof v === "boolean") out[q.id] = v; else if (v === "true" || v === "false") out[q.id] = v === "true"; }
+      else if (q.type === "choice") { if (q.options.some(function (o) { return o[0] === v; })) out[q.id] = v; }
+      else if (Array.isArray(v)) { out[q.id] = v.filter(function (k) { return q.options.some(function (o) { return o[0] === k; }); }); }
+    });
+    function strMap(m) { var r = {}; if (m && typeof m === "object") for (var k in m) if (typeof m[k] === "string") r[k] = m[k].slice(0, 200); return r; }
+    function strList(l) { return Array.isArray(l) ? l.filter(function (x) { return typeof x === "string"; }).slice(0, 8) : []; }
+    return { answers: out, reasons: strMap(raw && raw.reasons), confidence: strMap(raw && raw.confidence),
+      summary: raw && typeof raw.summary === "string" ? raw.summary.slice(0, 300) : "", assumptions: strList(raw && raw.assumptions), openQuestions: strList(raw && raw.openQuestions) };
+  }
+  function parseJSON(text) {
+    if (typeof text !== "string") return text;
+    var s = text.indexOf("{"), e = text.lastIndexOf("}");
+    return JSON.parse(text.slice(s, e + 1));
+  }
+  // Fallback when Claude is unavailable: keyword matching.
+  function heuristic(desc) {
+    var d = " " + desc.toLowerCase() + " ", A = {}, R = {}, C = {};
+    function m(re) { return re.test(d); }
+    function set(id, v, why) { A[id] = v; R[id] = why; C[id] = "low"; }
+    set("eu", m(/\b(eu|europe|poland|polish|german|france|spain|italy|warsaw|krak|berlin|netherlands)/) || !m(/\b(us only|usa only|united states only)/), "Keyword match on EU countries");
+    set("pl", m(/\b(poland|polish|warsaw|krak|wroc|gdańsk|gdansk|poznań|poznan|sp\. z o\.o|jdg)/), "Keyword match on Poland");
+    set("size", m(/\b(\d{3,}|hundreds of) (staff|employees|people)/) ? "medium" : "micro", "Assumed a small team");
+    var b2b = m(/\b(b2b|business|companies|teams|enterprise|saas for)/), b2c = m(/\b(consumer|users|people|individual|freelancer|students|parents|app store|subscription)/);
+    set("audience", b2b && b2c ? "both" : b2b ? "b2b" : "b2c", "Keyword match on customers");
+    set("personal", !m(/no personal data/), "Most products process some personal data");
+    set("sensitive", m(/\b(health|medical|biometric|children|kids|minor|religio|location|dating)/), "Keyword match on sensitive data");
+    set("cookies", m(/\b(analytics|posthog|mixpanel|google analytics|ga4|pixel|hotjar|tracking|ads)/), "Keyword match on analytics");
+    set("marketing", m(/\b(newsletter|marketing email|email campaign|sms|push notification)/), "Keyword match on marketing");
+    set("sellsOnline", b2c && m(/\b(subscription|pay|buy|checkout|stripe|paddle|purchase|€|\$|pln|zł)/), "Keyword match on payments");
+    set("hosting", m(/\b(upload|post|comment|share|message|listing|review|profile)/), "Keyword match on user content");
+    set("publicPlatform", m(/\b(marketplace|social|public profile|community|forum|feed)/), "Keyword match on platforms");
+    set("saas", m(/\b(saas|web app|platform|dashboard|cloud|hosted|online tool)/), "Keyword match on SaaS");
+    set("distributed", m(/\b(mobile app|ios|android|desktop app|sdk|library|plugin|extension|firmware)/), "Keyword match on installed software");
+    set("connected", m(/\b(iot|device|hardware|sensor|wearable|vehicle)/), "Keyword match on hardware");
+    var ai = [];
+    if (m(/\b(ai|gpt|llm|machine learning|ml model|claude|openai|chatbot|assistant)\b/)) ai.push("use");
+    if (m(/\b(chat|chatbot|assistant|conversation)/) && ai.length) ai.push("interact");
+    if (m(/\b(generate|generated|image generation|text generation|voice)/) && ai.length) ai.push("generate");
+    if (m(/\b(hiring|recruit|credit|loan|scoring|exam|grading|insurance|biometric)/) && ai.length) ai.push("highrisk");
+    set("ai", ai, "Keyword match on AI");
+    set("nis2", m(/\b(cloud hosting|data cent|cdn|dns|hosting provider)/) ? "digital_infra" : m(/\b(managed service|msp|it support for)/) ? "msp" : m(/\b(marketplace|social network|search engine)/) ? "digital_provider" : "none", "Keyword match on sectors");
+    set("regulatedCustomers", m(/\b(bank|insurer|fintech|payment institution)/), "Keyword match on regulated customers");
+    set("plVat", A.pl && m(/\b(vat|invoice|faktur|charge|subscription|pay)/), "Polish business that charges customers");
+    set("people50", false, "No sign of 50+ people");
+    return { answers: A, reasons: R, confidence: C, summary: "", assumptions: ["Claude was unavailable, so answers come from keyword matching; review all of them."], openQuestions: [] };
+  }
+  function applyAnalysis(an, source) {
+    var p = cur();
+    QUESTIONS.forEach(function (q) { if (an.answers.hasOwnProperty(q.id)) p[q.id] = an.answers[q.id]; });
+    p.edited = {}; p.decisions = {}; p.done = {}; p.customPages = null; p.sec = {};
+    an.source = source; p.analysis = an; p.analysedDesc = p.description; save();
+  }
+  function analyse(target) {
+    var dest = typeof target === "string" ? target : "review";
+    var p = cur(), desc = document.getElementById("desc").value.trim();
+    var st = document.getElementById("analyseStatus"), btn = document.getElementById("analyseBtn");
+    st.className = "status";
+    if (desc.length < 20) { st.textContent = "Write at least a sentence or two about the product first."; st.className = "status err"; return; }
+    if (p.analysis && (p.analysedDesc === desc || (!p.analysedDesc && p.analysis.source === "example" && desc === EXAMPLE_DESC.trim()))) { st.textContent = ""; goto(dest, true); return; }
+    p.description = desc; save();
+    function finish(an, src, msg) { applyAnalysis(an, src); btn.disabled = false; st.textContent = msg; renderAnalysis(); renderForm(); renderObligations(); goto(dest, true); }
+    if (!sampleFn) { finish(heuristic(desc), "keywords", ""); return; }
+    btn.disabled = true; st.textContent = "Claude is reading your description…";
+    var prompt = buildPrompt(desc);
+    var call = typeof sampleFn.json === "function" ? sampleFn.json(prompt, { modelTier: "default" }) : sampleFn(prompt, { modelTier: "default" }).then(function (r) { return parseJSON(r.text); });
+    Promise.resolve(call).then(function (raw) {
+      var an = sanitize(parseJSON(raw));
+      if (!Object.keys(an.answers).length) throw { message: "empty answer" };
+      // Fill any gaps with the keyword guess, marked low confidence.
+      var h = heuristic(desc);
+      QUESTIONS.forEach(function (q) { if (!an.answers.hasOwnProperty(q.id)) { an.answers[q.id] = h.answers[q.id]; an.reasons[q.id] = "Not covered by Claude; keyword guess"; an.confidence[q.id] = "low"; } });
+      finish(an, "claude", "");
+      tailor();   // product-specific pages for the site map, from the same description
+    }).catch(function (err) {
+      btn.disabled = false;
+      var code = err && err.code;
+      if (code === "not_granted") { sampleFn = null; }
+      if (code === "rate_limited") { st.textContent = "Claude is busy right now. Wait a minute and try again."; st.className = "status err"; return; }
+      finish(heuristic(desc), "keywords", "");
+    });
+  }
+  /* Enhance prompt: rewrite the description as an expert brief */
+  var ENHANCE_SECTIONS = ["Product", "Users and markets", "Business model", "Business behind it", "Data", "Key features", "AI", "Tracking and marketing", "How it's delivered", "Customers' sectors", "To confirm"];
+  function enhancePrompt(desc) {
+    return [
+      "Act as a senior product strategist and EU/Polish technology-compliance analyst who has scoped hundreds of software products.",
+      "A founder wrote this rough description of a product idea:",
+      "<<<", desc, ">>>",
+      "",
+      "Rewrite it as a clear, complete product brief that a compliance checker can classify accurately. Use exactly these headings, each on its own line followed by a colon, then 1-3 short sentences:",
+      ENHANCE_SECTIONS.join(", ") + ".",
+      "",
+      "Cover in particular: what it does and its main screens; who the users are (consumers, businesses or both) and which countries they are in; how it makes money and whether consumers pay online; the business behind it (country of establishment, team size, turnover band, Polish VAT registration); what personal data it handles and whether any is sensitive (health, biometrics, children, precise location); whether users upload or publish content and who can see it; any AI (chat with users, generated content, decisions about people, own models); analytics, cookies and marketing messages; whether it is a web app/SaaS, an installable app or SDK, or connected hardware; and whether customers are banks, insurers or other regulated firms.",
+      "",
+      "Rules:",
+      "- Keep every fact the founder gave, in their meaning. Do not change their decisions.",
+      "- Where something is missing, add the most likely choice for a product like this and start that sentence with 'Assumption:'.",
+      "- Under 'To confirm', list 3-6 short questions the founder should answer, most important first.",
+      "- Plain, specific English. No marketing language, no legal conclusions, no markdown symbols (no #, *, or bullets).",
+      "- Reply with the brief only."
+    ].join("\n");
+  }
+  function enhanceTemplate(desc) {
+    return desc.trim() + "\n\n" + ENHANCE_SECTIONS.map(function (h) { return h + ": "; }).join("\n");
+  }
+  var preEnhance = null;
+  function enhance() {
+    var p = cur(), ta = document.getElementById("desc"), st = document.getElementById("analyseStatus");
+    var btn = document.getElementById("enhanceBtn"), undo = document.getElementById("undoEnhanceBtn"), an = document.getElementById("analyseBtn");
+    var desc = ta.value.trim();
+    st.className = "status";
+    if (desc.length < 10) { st.textContent = "Write a sentence or two about the idea first; Enhance prompt builds on it."; st.className = "status err"; return; }
+    preEnhance = ta.value;
+    if (!sampleFn) {
+      ta.value = enhanceTemplate(desc); p.description = ta.value; save();
+      undo.classList.remove("hidden");
+      st.textContent = "Claude isn't available here, so a checklist of headings was added. Fill in what you can.";
+      return;
+    }
+    btn.disabled = true; an.disabled = true; ta.readOnly = true;
+    st.textContent = "Claude is writing an expert brief…";
+    sampleFn(enhancePrompt(desc), { modelTier: "default", cache: false, onText: function (u) { if (u && typeof u.text === "string" && u.text) ta.value = u.text; } })
+      .then(function (r) {
+        var text = (r && r.text || "").trim();
+        if (!text) throw { message: "empty answer" };
+        ta.value = text; p.description = text; save();
+        st.textContent = "Brief ready. Edit anything marked 'Assumption', then click Next." + (r.truncated ? " (The answer was cut short; check the end.)" : "");
+        undo.classList.remove("hidden");
+      })
+      .catch(function (err) {
+        ta.value = preEnhance; st.className = "status err";
+        if (err && err.code === "not_granted") sampleFn = null;
+        st.textContent = err && err.code === "rate_limited" ? "Claude is busy. Try again in a minute." : "Couldn't enhance the description (" + ((err && (err.message || err.code)) || "error") + "). Your text is unchanged.";
+      })
+      .then(function () { btn.disabled = false; an.disabled = false; ta.readOnly = false; });
+  }
+  function undoEnhance() {
+    if (preEnhance == null) return;
+    var ta = document.getElementById("desc"); ta.value = preEnhance; cur().description = preEnhance; save();
+    preEnhance = null; document.getElementById("undoEnhanceBtn").classList.add("hidden");
+    document.getElementById("analyseStatus").textContent = "Restored your original description.";
+  }
+
+  function renderAnalysis() {
+    var p = cur(), box = document.getElementById("analysisBox"); box.innerHTML = "";
+    document.getElementById("desc").value = p.description || "";
+    var an = p.analysis; if (!an) return;
+    var src = an.source === "claude" ? "Suggested by Claude" : an.source === "example" ? "Example analysis" : "Keyword guess";
+    box.appendChild(el("div", { class: "sub", text: src + " · answers can be edited in step 2" }));
+    if (an.summary) box.appendChild(el("div", {}, [el("strong", { text: "Summary: " }), an.summary]));
+    if (an.assumptions && an.assumptions.length) box.appendChild(el("div", {}, [el("strong", { text: "Assumptions" }), el("ul", {}, an.assumptions.map(function (t) { return el("li", { text: t }); }))]));
+    if (an.openQuestions && an.openQuestions.length) box.appendChild(el("div", {}, [el("strong", { text: "Questions to settle" }), el("ul", {}, an.openQuestions.map(function (t) { return el("li", { text: t }); }))]));
+  }
+
+  /* ---------- Step 2: review form ---------- */
+  function reasonLine(q) {
+    var p = cur(), an = p.analysis; if (!an) return null;
+    var line = el("div", { class: "reason" });
+    if (p.edited[q.id]) line.appendChild(el("span", { class: "tag edited", text: "Edited by you" }));
+    else if (an.confidence && an.confidence[q.id] === "low") line.appendChild(el("span", { class: "tag low", text: "Unsure: please confirm" }));
+    else line.appendChild(el("span", { class: "tag", text: "Suggested" }));
+    if (an.reasons && an.reasons[q.id]) line.appendChild(el("span", { text: an.reasons[q.id] }));
+    return line;
+  }
+  function onAnswer(q, v) { var p = cur(); p[q.id] = v; p.edited[q.id] = true; save(); renderObligations(); var box = document.querySelector('[data-q="' + q.id + '"] .reason'); if (box) box.replaceWith(reasonLine(q)); }
+  function renderForm() {
+    var f = document.getElementById("form"); f.innerHTML = "";
+    var p = cur();
+    QUESTIONS.forEach(function (q) {
+      var box = el("div", { class: "q", "data-q": q.id });
+      box.appendChild(el("div", { class: "label", id: "lbl-" + q.id, text: q.label }));
+      if (q.help) box.appendChild(el("div", { class: "help", text: q.help }));
+      var ctl;
+      if (q.type === "bool") {
+        ctl = el("div", { class: "seg", role: "radiogroup", "aria-labelledby": "lbl-" + q.id });
+        [["yes", true], ["no", false]].forEach(function (o) {
+          var id = "q-" + q.id + "-" + o[0], inp = el("input", { type: "radio", name: q.id, id: id });
+          inp.checked = p[q.id] === o[1];
+          inp.addEventListener("change", function () { onAnswer(q, o[1]); });
+          ctl.appendChild(el("label", { for: id }, [inp, o[0] === "yes" ? "Yes" : "No"]));
+        });
+      } else if (q.type === "choice") {
+        ctl = el("div", { class: "stack", role: "radiogroup", "aria-labelledby": "lbl-" + q.id });
+        q.options.forEach(function (o) {
+          var id = "q-" + q.id + "-" + o[0], inp = el("input", { type: "radio", name: q.id, id: id });
+          inp.checked = p[q.id] === o[0];
+          inp.addEventListener("change", function () { onAnswer(q, o[0]); });
+          ctl.appendChild(el("label", { for: id }, [inp, el("span", { text: o[1] })]));
+        });
+      } else {
+        ctl = el("div", { class: "stack", role: "group", "aria-labelledby": "lbl-" + q.id });
+        q.options.forEach(function (o) {
+          var id = "q-" + q.id + "-" + o[0], inp = el("input", { type: "checkbox", id: id });
+          inp.checked = p[q.id].indexOf(o[0]) !== -1;
+          inp.addEventListener("change", function () {
+            var arr = p[q.id].filter(function (x) { return x !== o[0]; }); if (inp.checked) arr.push(o[0]); onAnswer(q, arr);
+          });
+          ctl.appendChild(el("label", { for: id }, [inp, el("span", { text: o[1] })]));
+        });
+      }
+      box.appendChild(ctl);
+      var r = reasonLine(q); if (r) box.appendChild(r);
+      f.appendChild(box);
+    });
+  }
+
+  /* ---------- Step 3: obligations and decisions ---------- */
+  var openRules = {};
+  function renderObligations() {
+    var p = cur(), hits = evaluate(p), today = todayISO();
+    updateStepLocks();
+    var inc = hits.filter(function (h) { return h.dec.choice === "include"; }).length;
+    var conf = hits.filter(function (h) { return h.dec.choice === "confirm"; }).length;
+    var na = hits.length - inc - conf;
+    var sum = document.getElementById("summary"); sum.innerHTML = "";
+    var out = document.getElementById("outside"); out.innerHTML = "";
+    if (!p.eu) out.appendChild(el("div", { class: "notice", text: "With no EU users and no EU establishment, none of the EU or Polish rules in this tool are triggered. Other jurisdictions are not covered yet." }));
+    [[inc, "to do"], [conf, "to confirm"], [na, "not applicable"]].forEach(function (x) {
+      sum.appendChild(el("span", {}, [el("span", { class: "big", text: String(x[0]) }), el("span", { class: "lbl", text: x[1] })]));
+    });
+    // deadlines (excluding not-applicable)
+    var rows = [];
+    hits.forEach(function (h) { if (h.dec.choice !== "na") h.rule.dates.forEach(function (d) { rows.push({ date: d[0], label: d[1], rule: h.rule }); }); });
+    rows.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var tb = document.getElementById("deadlines"); tb.innerHTML = "";
+    if (!rows.length) tb.appendChild(el("tr", {}, [el("td", { text: "No dated obligations for this profile." })]));
+    var nextMarked = false;
+    rows.forEach(function (r) {
+      var past = r.date < today, cls = past ? "past" : (!nextMarked ? "next" : "");
+      if (!past) nextMarked = true;
+      var dd = daysBetween(today, r.date);
+      tb.appendChild(el("tr", { class: cls }, [el("td", { class: "date", text: fmtDate(r.date) }), el("td", { text: r.rule.title + ": " + r.label }), el("td", { class: "when", text: past ? "in force" : dd === 0 ? "today" : "in " + dd + " days" })]));
+    });
+    // rule cards
+    var wrap = document.getElementById("rules"); wrap.innerHTML = "";
+    if (!hits.length) { wrap.appendChild(el("p", { class: "lead", text: "No obligations are triggered by the current answers." })); return; }
+    var areas = []; hits.forEach(function (h) { if (areas.indexOf(h.rule.area) === -1) areas.push(h.rule.area); });
+    areas.forEach(function (a) {
+      var sec = el("div", { class: "area" }, [el("h3", { text: a })]);
+      hits.filter(function (h) { return h.rule.area === a; }).forEach(function (h) { sec.appendChild(ruleCard(p, h)); });
+      wrap.appendChild(sec);
+    });
+  }
+  function ruleCard(p, h) {
+    var r = h.rule, dec = h.dec;
+    var done = r.actions.filter(function (_, i) { return p.done[r.id + ":" + i]; }).length;
+    var d = el("details", { class: "rule " + (dec.choice === "na" ? "na" : h.status), "data-rule": r.id });
+    if (openRules[r.id]) d.open = true;
+    d.addEventListener("toggle", function () { openRules[r.id] = d.open; });
+    var decLabel = { include: "To do", confirm: "Confirm", na: "Not applicable" }[dec.choice];
+    d.appendChild(el("summary", {}, [
+      el("span", { class: "title", text: r.title }),
+      el("span", { class: "pills" }, [
+        el("span", { class: "sub", text: done + "/" + r.actions.length }),
+        r.kind === "Practice" ? el("span", { class: "pill quiet", text: "Practice" }) : null,
+        el("span", { class: "pill " + h.status, text: h.status === "applies" ? "Applies" : "Check" }),
+        el("span", { class: "pill quiet", text: decLabel })
+      ]),
+      el("span", { class: "law", text: r.law })
+    ]));
+    var body = el("div", { class: "body" });
+    body.appendChild(el("div", { class: "why", text: "Why: " + r.why }));
+    // decision controls
+    var decide = el("div", { class: "decide" });
+    var seg = el("div", { class: "seg", role: "radiogroup", "aria-label": "Decision for " + r.title });
+    [["include", "Include in plan"], ["confirm", "Confirm with a lawyer"], ["na", "Not applicable"]].forEach(function (o) {
+      var id = "d-" + r.id + "-" + o[0], inp = el("input", { type: "radio", name: "d-" + r.id, id: id });
+      inp.checked = dec.choice === o[0];
+      inp.addEventListener("change", function () { setDecision(r.id, "choice", o[0]); openRules[r.id] = true; renderObligations(); });
+      seg.appendChild(el("label", { for: id }, [inp, o[1]]));
+    });
+    decide.appendChild(seg);
+    var fields = el("div", { class: "fields" });
+    var noteId = "n-" + r.id, note = el("input", { type: "text", id: noteId, placeholder: dec.choice === "na" ? "Why it doesn't apply (required for your audit trail)" : "Notes (optional)" });
+    note.value = dec.note;
+    note.addEventListener("input", function () { setDecision(r.id, "note", note.value); });
+    fields.appendChild(el("label", { for: noteId }, ["Note"]));
+    fields.appendChild(note);
+    if (dec.choice !== "na") {
+      var tId = "t-" + r.id, tgt = el("input", { type: "date", id: tId }); tgt.value = dec.target;
+      tgt.addEventListener("change", function () { setDecision(r.id, "target", tgt.value); });
+      fields.appendChild(el("label", { for: tId }, ["Target date", tgt]));
+      var oId = "o-" + r.id, own = el("input", { type: "text", id: oId, placeholder: "Owner", style: "flex:0 1 140px" }); own.value = dec.owner;
+      own.addEventListener("input", function () { setDecision(r.id, "owner", own.value); });
+      fields.appendChild(el("label", { for: oId }, ["Owner", own]));
+    }
+    decide.appendChild(fields);
+    body.appendChild(decide);
+    var ul = el("ul", { class: "actions" });
+    r.actions.forEach(function (t, i) {
+      var key = r.id + ":" + i, id = "a-" + r.id + "-" + i, cb = el("input", { type: "checkbox", id: id });
+      cb.checked = !!p.done[key];
+      cb.addEventListener("change", function () { if (cb.checked) p.done[key] = true; else delete p.done[key]; save(); var s = d.querySelector(".pills .sub"); if (s) s.textContent = r.actions.filter(function (_, j) { return p.done[r.id + ":" + j]; }).length + "/" + r.actions.length; });
+      ul.appendChild(el("li", {}, [el("label", { for: id }, [cb, el("span", { text: t })])]));
+    });
+    body.appendChild(ul);
+    var dl = el("dl", { class: "meta" });
+    dl.appendChild(el("dt", { text: "Documents" })); dl.appendChild(el("dd", { text: (RULE_DOCS[r.id] || []).join(" · ") }));
+    if (r.dates.length) { dl.appendChild(el("dt", { text: "Dates" })); dl.appendChild(el("dd", { class: "mono", style: "white-space:pre-line", text: r.dates.map(function (x) { return fmtDate(x[0]) + " · " + x[1]; }).join("\n") })); }
+    dl.appendChild(el("dt", { text: "Penalty" })); dl.appendChild(el("dd", { text: r.penalty }));
+    if (r.sources.length) {
+      var srcs = el("dd");
+      r.sources.forEach(function (s, i) { if (i) srcs.appendChild(document.createTextNode(" · ")); srcs.appendChild(el("a", { href: s[1], target: "_blank", rel: "noopener", text: s[0] })); });
+      dl.appendChild(el("dt", { text: "Sources" })); dl.appendChild(srcs);
+    }
+    body.appendChild(dl);
+    if (r.note) body.appendChild(el("div", { class: "note", text: r.note }));
+    d.appendChild(body);
+    return d;
+  }
+
+  /* ---------- Step 4: site map ---------- */
+  function activeRuleIds(p) { var m = {}; evaluate(p).forEach(function (h) { if (h.dec.choice !== "na") m[h.rule.id] = h; }); return m; }
+  function secStatus(p, id) { return (p.sec && p.sec[id] && p.sec[id].status) || "todo"; }
+  function activeControls(p) { return SECURITY_CONTROLS.filter(function (c) { return c.when(p); }); }
+  function touchVisible(p, active, ctlIds, t) {
+    if (t[0].indexOf("sec:") === 0) return ctlIds[t[0]] && secStatus(p, t[0]) !== "na";
+    return !!active[t[0]];
+  }
+  function touchLabel(id) {
+    if (id.indexOf("sec:") === 0) { var c = SECURITY_CONTROLS.filter(function (x) { return x.id === id; })[0]; return c ? "Security: " + c.title : id; }
+    var r = RULES.filter(function (x) { return x.id === id; })[0]; return r ? r.title : id;
+  }
+  function sitePages(p) {
+    var active = activeRuleIds(p), ctlIds = {}; activeControls(p).forEach(function (c) { ctlIds[c.id] = true; });
+    var custom = Array.isArray(p.customPages) && p.customPages.length ? p.customPages : null;
+    var pages = [];
+    PAGE_LIBRARY.forEach(function (pg) {
+      if (custom && pg.core) return;
+      if (!pg.when(p)) return;
+      var t = pg.touch.filter(function (x) { return touchVisible(p, active, ctlIds, x); });
+      if (!t.length) return;
+      pages.push({ group: pg.group, name: pg.name, touch: t, custom: false });
+    });
+    if (custom) custom.forEach(function (cp) {
+      var t = [], seen = {};
+      (cp.features || []).forEach(function (f) { (FEATURE_TOUCH[f] || []).forEach(function (x) { var k = x[0] + "|" + x[1]; if (!seen[k] && touchVisible(p, active, ctlIds, x)) { seen[k] = 1; t.push(x); } }); });
+      if (!t.length && active.gdpr) t.push(["gdpr", "Collect only what this screen needs"]);
+      pages.push({ group: "Core app", name: cp.name, purpose: cp.purpose, touch: t, custom: true });
+    });
+    return pages;
+  }
+  function renderSitemap() {
+    var p = cur(), pages = sitePages(p);
+    setTimeout(function () { if (state.siteView === "canvas" && state.step === "sitemap") renderCanvas(false); }, 0);
+    var sel = document.getElementById("hlSel"), prev = sel.value; sel.innerHTML = "";
+    sel.appendChild(el("option", { value: "", text: "Nothing (show all)" }));
+    var ids = []; pages.forEach(function (pg) { pg.touch.forEach(function (t) { if (ids.indexOf(t[0]) === -1) ids.push(t[0]); }); });
+    ids.sort(function (a, b) { return (a.indexOf("sec:") === 0) - (b.indexOf("sec:") === 0) || touchLabel(a).localeCompare(touchLabel(b)); });
+    ids.forEach(function (id) { sel.appendChild(el("option", { value: id, text: touchLabel(id) })); });
+    if (ids.indexOf(prev) !== -1) sel.value = prev;
+    var hl = sel.value;
+    document.getElementById("siteRoot").textContent = slug(p.name) + ".app  ·  " + pages.length + " pages  ·  " + pages.reduce(function (n, pg) { return n + pg.touch.length; }, 0) + " compliance touchpoints";
+    var box = document.getElementById("groups"); box.innerHTML = "";
+    SITE_GROUPS.forEach(function (g) {
+      var inG = pages.filter(function (pg) { return pg.group === g; }); if (!inG.length) return;
+      var col = el("div", { class: "group" }, [el("h3", { text: g })]);
+      inG.forEach(function (pg) {
+        var has = !hl || pg.touch.some(function (t) { return t[0] === hl; });
+        var card = el("div", { class: "page" + (pg.custom ? " custom" : "") + (has ? "" : " dim") });
+        card.appendChild(el("div", { class: "pname" }, [el("span", { text: pg.name }), el("span", { class: "count", text: String(pg.touch.length) })]));
+        if (pg.purpose) card.appendChild(el("div", { class: "purpose", text: pg.purpose }));
+        card.appendChild(el("ul", {}, pg.touch.map(function (t) {
+          return el("li", { class: t[0] === hl ? "hl" : "" }, [el("span", { class: "rt" + (t[0].indexOf("sec:") === 0 ? " sec" : ""), text: touchLabel(t[0]) }), el("span", { text: t[1] })]);
+        })));
+        col.appendChild(card);
+      });
+      box.appendChild(col);
+    });
+  }
+  function tailor() {
+    var p = cur(), st = document.getElementById("tailorStatus"), btn = document.getElementById("tailorBtn");
+    if (!p.description || p.description.length < 20) { st.textContent = "Add a product description in step 1 first."; st.className = "status err"; return; }
+    if (!sampleFn) { st.textContent = "Claude isn't available in this view. You can still use the generic pages."; st.className = "status err"; return; }
+    st.className = "status"; st.textContent = "Claude is sketching your app's screens…"; btn.disabled = true;
+    var prompt = ["You design the screen structure of a web app from a founder's description, for a compliance tool.",
+      "", "PRODUCT DESCRIPTION:", "<<<", p.description, ">>>", "",
+      "List 3 to 8 product-specific screens of the core app only (skip generic pages: home, pricing, sign-up, log-in, settings, checkout, legal pages, admin).",
+      "Tag each screen with the features that apply, using only these keys: " + JSON.stringify(PAGE_FEATURES.map(function (f) { return { key: f[0], meaning: f[1] }; })),
+      "Names: 1 to 4 words. Purpose: at most 12 words.",
+      "Reply with JSON only: {\"pages\":[{\"name\":\"...\",\"purpose\":\"...\",\"features\":[\"...\"]}]}"].join("\n");
+    var call = typeof sampleFn.json === "function" ? sampleFn.json(prompt, { modelTier: "default" }) : sampleFn(prompt, { modelTier: "default" }).then(function (r) { return parseJSON(r.text); });
+    return Promise.resolve(call).then(function (raw) {
+      raw = parseJSON(raw);
+      var keys = PAGE_FEATURES.map(function (f) { return f[0]; });
+      var pages = (raw && Array.isArray(raw.pages) ? raw.pages : []).filter(function (x) { return x && typeof x.name === "string"; }).slice(0, 8).map(function (x) {
+        return { name: x.name.slice(0, 40), purpose: typeof x.purpose === "string" ? x.purpose.slice(0, 120) : "", features: Array.isArray(x.features) ? x.features.filter(function (f) { return keys.indexOf(f) !== -1; }) : [] };
+      });
+      if (!pages.length) throw { message: "no pages returned" };
+      p.customPages = pages; save(); btn.disabled = false; st.textContent = "Added " + pages.length + " product pages (dashed borders)."; renderSitemap();
+    }).catch(function (err) {
+      btn.disabled = false; st.className = "status err";
+      if (err && err.code === "not_granted") sampleFn = null;
+      st.textContent = err && err.code === "rate_limited" ? "Claude is busy. Try again in a minute." : "Claude couldn't suggest pages (" + ((err && (err.message || err.code)) || "error") + "). The generic pages still apply.";
+    });
+  }
+
+  /* ---------- Site map canvas ---------- */
+  var AREA_ORDER = ["Privacy", "Consumer", "Accessibility", "Platforms", "Data", "Security", "Liability", "AI", "Tax", "Employment"];
+  function areaOf(id) { if (id.indexOf("sec:") === 0) return "Security"; var r = RULES.filter(function (x) { return x.id === id; })[0]; return r ? r.area : "Other"; }
+  function areaVar(a) { return "var(--a-" + a.toLowerCase() + ", var(--muted))"; }
+  var cv = { k: 1, x: 40, y: 40, nodes: [], areaHL: null, selected: null, ptrs: {}, mode: null };
+  function canvasState(p) { if (!p.canvas || p.canvas.v !== 2) p.canvas = { v: 2, pos: {}, view: null }; return p.canvas; }
+
+  function buildCanvasNodes(p) {
+    var pages = sitePages(p), nodes = [];
+    nodes.push({ key: "root", kind: "croot", title: slug(p.name) + ".app", sub: pages.length + " pages · " + pages.reduce(function (n, pg) { return n + pg.touch.length; }, 0) + " touchpoints", parent: null, touch: [] });
+    SITE_GROUPS.forEach(function (g) {
+      var inG = pages.filter(function (pg) { return pg.group === g; }); if (!inG.length) return;
+      var all = []; inG.forEach(function (pg) { all = all.concat(pg.touch); });
+      nodes.push({ key: "g:" + g, kind: "grp", title: g, sub: inG.length + " page" + (inG.length > 1 ? "s" : ""), parent: "root", touch: all });
+      inG.forEach(function (pg) { nodes.push({ key: "p:" + g + ":" + pg.name, kind: "page", title: pg.name, sub: pg.purpose || "", parent: "g:" + g, touch: pg.touch, custom: pg.custom }); });
+    });
+    return nodes;
+  }
+  function areaCounts(touch) {
+    var c = {}; touch.forEach(function (t) { var a = areaOf(t[0]); c[a] = (c[a] || 0) + 1; });
+    return AREA_ORDER.filter(function (a) { return c[a]; }).map(function (a) { return [a, c[a]]; });
+  }
+  function nodeMatches(n) {
+    var hl = document.getElementById("hlSel").value;
+    if (n.kind === "croot") return true;
+    var ok = true;
+    if (cv.areaHL) ok = n.touch.some(function (t) { return areaOf(t[0]) === cv.areaHL; });
+    if (ok && hl) ok = n.touch.some(function (t) { return t[0] === hl; });
+    return ok;
+  }
+  function renderCanvas(resetView) {
+    var p = cur(), st = canvasState(p), world = document.getElementById("world");
+    Array.prototype.slice.call(world.querySelectorAll(".cnode")).forEach(function (n) { n.remove(); });
+    cv.nodes = buildCanvasNodes(p);
+    // legend
+    var used = {}; cv.nodes.forEach(function (n) { n.touch.forEach(function (t) { used[areaOf(t[0])] = 1; }); });
+    if (cv.areaHL && !used[cv.areaHL]) cv.areaHL = null;
+    var lg = document.getElementById("areaLegend"); lg.innerHTML = "";
+    var curA = cv.areaHL || "";
+    var opts = [["", "View All"]].concat(AREA_ORDER.filter(function (a) { return used[a]; }).map(function (a) { return [a, a]; }));
+    function adot(v) { return el("i", { class: "adot" + (v ? "" : " all"), "aria-hidden": "true", style: v ? "background:" + areaVar(v) : "" }); }
+    function labelOf(v) { return v || "View All"; }
+    var abtn = el("button", { type: "button", class: "amenu-btn", id: "areaBtn", "aria-haspopup": "listbox", "aria-expanded": "false", "aria-label": "Show compliance area: " + labelOf(curA) }, [adot(curA), el("span", { text: labelOf(curA) })]);
+    abtn.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    var alist = el("ul", { class: "amenu hidden", role: "listbox", "aria-label": "Compliance areas" });
+    opts.forEach(function (o) {
+      var li = el("li", { role: "option", tabindex: "-1", "data-v": o[0], "aria-selected": o[0] === curA ? "true" : "false" }, [adot(o[0]), el("span", { text: o[1] })]);
+      li.addEventListener("click", function () { choose(o[0]); });
+      alist.appendChild(li);
+    });
+    function outside(ev) { if (!lg.contains(ev.target)) closeMenu(false); }
+    function openMenu() {
+      alist.classList.remove("hidden"); abtn.setAttribute("aria-expanded", "true");
+      (alist.querySelector('[aria-selected="true"]') || alist.firstChild).focus();
+      document.addEventListener("pointerdown", outside, true);
+    }
+    function closeMenu(refocus) {
+      alist.classList.add("hidden"); abtn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", outside, true);
+      if (refocus) abtn.focus();
+    }
+    function choose(v) { closeMenu(false); cv.areaHL = v || null; renderCanvas(false); var b = document.getElementById("areaBtn"); if (b) b.focus(); }
+    abtn.addEventListener("click", function () { if (alist.classList.contains("hidden")) openMenu(); else closeMenu(true); });
+    abtn.addEventListener("keydown", function (ev) { if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); openMenu(); } });
+    alist.addEventListener("keydown", function (ev) {
+      var items = Array.prototype.slice.call(alist.children), i = items.indexOf(document.activeElement);
+      if (ev.key === "ArrowDown") { ev.preventDefault(); items[Math.min(items.length - 1, i + 1)].focus(); }
+      else if (ev.key === "ArrowUp") { ev.preventDefault(); items[Math.max(0, i - 1)].focus(); }
+      else if (ev.key === "Home") { ev.preventDefault(); items[0].focus(); }
+      else if (ev.key === "End") { ev.preventDefault(); items[items.length - 1].focus(); }
+      else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); if (i >= 0) choose(items[i].getAttribute("data-v")); }
+      else if (ev.key === "Escape") { ev.preventDefault(); closeMenu(true); }
+      else if (ev.key === "Tab") { closeMenu(false); }
+    });
+    lg.appendChild(abtn); lg.appendChild(alist);
+    // nodes
+    cv.nodes.forEach(function (n) {
+      var d = el("div", { class: "cnode " + n.kind + (n.custom ? " custom" : "") + (nodeMatches(n) ? "" : " dim") + (cv.selected === n.key ? " sel" : ""), tabindex: "0", role: "button", "aria-label": n.title + ". " + n.touch.length + " compliance touchpoints. Press Enter for details, arrow keys to move." });
+      d.appendChild(el("div", { class: "nt", text: n.title }));
+      if (n.sub) d.appendChild(el("div", { class: "ns", text: n.sub }));
+      if (n.kind !== "croot") {
+        var bd = el("div", { class: "badges" });
+        areaCounts(n.touch).forEach(function (ac) {
+          bd.appendChild(el("span", { class: "badge" + (cv.areaHL === ac[0] ? " hit" : ""), style: cv.areaHL === ac[0] ? "color:" + areaVar(ac[0]) : "" }, [el("i", { style: "background:" + areaVar(ac[0]) }), el("span", { style: "color:var(--ink)", text: ac[0] + " " + ac[1] })]));
+        });
+        d.appendChild(bd);
+      }
+      n.el = d; world.appendChild(d);
+      bindNode(n);
+    });
+    // layout: measured
+    var hasSaved = cv.nodes.every(function (n) { return st.pos[n.key]; });
+    autoLayout(st, !hasSaved);
+    cv.nodes.forEach(function (n) { var xy = st.pos[n.key]; n.x = xy[0]; n.y = xy[1]; place(n); });
+    drawEdges();
+    if (resetView || !st.view) fitView(); else { cv.k = st.view.k; cv.x = st.view.x; cv.y = st.view.y; applyView(); }
+    if (cv.selected) { var sn = cv.nodes.filter(function (n) { return n.key === cv.selected; })[0]; if (sn) showDetail(sn); else hideDetail(); }
+  }
+  function autoLayout(st, all) {
+    // Top-down: root on top, one column per group, pages stacked under their group.
+    var COLW = 280, ROOTGAP = 70, GAP = 14, PAGEX = 26;
+    var groups = cv.nodes.filter(function (n) { return n.kind === "grp"; });
+    var r = cv.nodes[0], gy = r.el.offsetHeight + ROOTGAP;
+    groups.forEach(function (g, i) {
+      var gx = i * COLW;
+      if (all || !st.pos[g.key]) st.pos[g.key] = [gx, gy];
+      var y = gy + g.el.offsetHeight + GAP + 6;
+      cv.nodes.filter(function (n) { return n.parent === g.key; }).forEach(function (k) {
+        if (all || !st.pos[k.key]) st.pos[k.key] = [gx + PAGEX, y];
+        y += k.el.offsetHeight + GAP;
+      });
+    });
+    if (all || !st.pos.root) { var w = groups.length ? (groups.length - 1) * COLW + groups[0].el.offsetWidth : r.el.offsetWidth; st.pos.root = [Math.round(w / 2 - r.el.offsetWidth / 2), 0]; }
+  }
+  function place(n) { n.el.style.transform = "translate(" + n.x + "px," + n.y + "px)"; }
+  function drawEdges() {
+    var svg = document.getElementById("edges"), byKey = {}, out = [];
+    cv.nodes.forEach(function (n) { byKey[n.key] = n; });
+    cv.nodes.forEach(function (n) {
+      if (!n.parent) return; var a = byKey[n.parent]; if (!a) return;
+      var d;
+      if (a.kind === "croot") {
+        var x1 = a.x + a.el.offsetWidth / 2, y1 = a.y + a.el.offsetHeight, x2 = n.x + n.el.offsetWidth / 2, y2 = n.y, my = (y1 + y2) / 2;
+        d = "M" + x1 + " " + y1 + " C" + x1 + " " + my + " " + x2 + " " + my + " " + x2 + " " + y2;
+      } else {
+        // bus line down the group's left edge, then across to the page
+        var bx = a.x + 13, by = a.y + a.el.offsetHeight, ty = n.y + Math.min(22, n.el.offsetHeight / 2);
+        if (n.x > bx + 4) d = "M" + bx + " " + by + " V" + (ty - 8) + " Q" + bx + " " + ty + " " + (bx + 8) + " " + ty + " H" + n.x;
+        else { var cx = n.x + n.el.offsetWidth / 2, my2 = (by + n.y) / 2; d = "M" + bx + " " + by + " C" + bx + " " + my2 + " " + cx + " " + my2 + " " + cx + " " + n.y; }
+      }
+      out.push('<path class="' + (nodeMatches(n) ? "" : "dim") + '" d="' + d + '"/>');
+    });
+    svg.innerHTML = out.join("");
+  }
+  function applyView() {
+    document.getElementById("world").style.transform = "translate(" + cv.x + "px," + cv.y + "px) scale(" + cv.k + ")";
+    document.getElementById("zLvl").textContent = Math.round(cv.k * 100) + "%";
+  }
+  var viewSaveT = null;
+  function saveView() { clearTimeout(viewSaveT); viewSaveT = setTimeout(function () { var st = canvasState(cur()); st.view = { k: cv.k, x: cv.x, y: cv.y }; save(); }, 250); }
+  function fitView() {
+    var vp = document.getElementById("vp"), W = vp.clientWidth, H = vp.clientHeight;
+    if (!cv.nodes.length || !W || !H) return;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    cv.nodes.forEach(function (n) { minX = Math.min(minX, n.x); minY = Math.min(minY, n.y); maxX = Math.max(maxX, n.x + n.el.offsetWidth); maxY = Math.max(maxY, n.y + n.el.offsetHeight); });
+    var pad = 40, k = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY), 1.1);
+    cv.k = Math.max(0.2, k);
+    cv.x = (W - (maxX - minX) * cv.k) / 2 - minX * cv.k;
+    cv.y = (H - (maxY - minY) * cv.k) / 2 - minY * cv.k;
+    applyView(); saveView();
+  }
+  function zoomAt(factor, cx, cy) {
+    var k2 = Math.min(2.5, Math.max(0.2, cv.k * factor)); factor = k2 / cv.k;
+    cv.x = cx - (cx - cv.x) * factor; cv.y = cy - (cy - cv.y) * factor; cv.k = k2; applyView(); saveView();
+  }
+  function bindNode(n) {
+    var d = n.el;
+    d.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return; e.stopPropagation();
+      d.setPointerCapture(e.pointerId);
+      var sx = e.clientX, sy = e.clientY, ox = n.x, oy = n.y, moved = false;
+      d.classList.add("dragging");
+      function mv(ev) { var dx = (ev.clientX - sx) / cv.k, dy = (ev.clientY - sy) / cv.k; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; n.x = Math.round(ox + dx); n.y = Math.round(oy + dy); place(n); drawEdges(); }
+      function up() {
+        d.removeEventListener("pointermove", mv); d.removeEventListener("pointerup", up); d.removeEventListener("pointercancel", up);
+        d.classList.remove("dragging");
+        if (moved) { canvasState(cur()).pos[n.key] = [n.x, n.y]; save(); } else selectNode(n);
+      }
+      d.addEventListener("pointermove", mv); d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
+    });
+    d.addEventListener("keydown", function (e) {
+      var step = e.shiftKey ? 40 : 10, map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(n); return; }
+      if (map[e.key]) { e.preventDefault(); n.x += map[e.key][0]; n.y += map[e.key][1]; place(n); drawEdges(); canvasState(cur()).pos[n.key] = [n.x, n.y]; save(); }
+    });
+  }
+  function selectNode(n) {
+    cv.selected = n.key;
+    cv.nodes.forEach(function (m) { m.el.classList.toggle("sel", m.key === n.key); });
+    showDetail(n);
+  }
+  function hideDetail() { cv.selected = null; document.getElementById("cdetail").classList.add("hidden"); cv.nodes.forEach(function (m) { m.el.classList.remove("sel"); }); }
+  function showDetail(n) {
+    var box = document.getElementById("cdetail"); box.innerHTML = ""; box.classList.remove("hidden");
+    var x = el("button", { type: "button", class: "x", "aria-label": "Close details", text: "×" }); x.addEventListener("click", hideDetail);
+    box.appendChild(x);
+    box.appendChild(el("h3", { text: n.title }));
+    if (n.sub) box.appendChild(el("div", { class: "sub", text: n.sub }));
+    if (n.kind === "croot") { box.appendChild(el("div", { class: "sub", text: "Select a group or page to see what to build into it." })); return; }
+    var touch = n.touch.slice();
+    if (cv.areaHL) touch.sort(function (a, b) { return (areaOf(b[0]) === cv.areaHL) - (areaOf(a[0]) === cv.areaHL); });
+    var seen = {}, ul = el("ul");
+    touch.forEach(function (t) {
+      var k = t[0] + "|" + t[1]; if (seen[k]) return; seen[k] = 1;
+      var a = areaOf(t[0]);
+      ul.appendChild(el("li", { style: "border-left-color:" + areaVar(a) }, [el("span", { class: "rt", text: a + " · " + touchLabel(t[0]) }), el("span", { text: t[1] })]));
+    });
+    box.appendChild(ul);
+  }
+  function bindCanvas() {
+    var vp = document.getElementById("vp");
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".cnode")) return;
+      vp.setPointerCapture(e.pointerId);
+      cv.ptrs[e.pointerId] = [e.clientX, e.clientY];
+      var ids = Object.keys(cv.ptrs);
+      if (ids.length === 1) { cv.mode = { type: "pan", sx: e.clientX, sy: e.clientY, ox: cv.x, oy: cv.y, moved: false }; vp.classList.add("panning"); }
+      else if (ids.length === 2) {
+        var a = cv.ptrs[ids[0]], b = cv.ptrs[ids[1]];
+        cv.mode = { type: "pinch", d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: cv.k, x: cv.x, y: cv.y };
+      }
+    });
+    vp.addEventListener("pointermove", function (e) {
+      if (!cv.ptrs[e.pointerId] || !cv.mode) return;
+      cv.ptrs[e.pointerId] = [e.clientX, e.clientY];
+      if (cv.mode.type === "pan") {
+        var dx = e.clientX - cv.mode.sx, dy = e.clientY - cv.mode.sy; if (Math.abs(dx) + Math.abs(dy) > 3) cv.mode.moved = true;
+        cv.x = cv.mode.ox + dx; cv.y = cv.mode.oy + dy; applyView();
+      } else if (cv.mode.type === "pinch") {
+        var ids = Object.keys(cv.ptrs); if (ids.length < 2) return;
+        var a = cv.ptrs[ids[0]], b = cv.ptrs[ids[1]], r = vp.getBoundingClientRect();
+        var d = Math.hypot(a[0] - b[0], a[1] - b[1]), cx = (a[0] + b[0]) / 2 - r.left, cy = (a[1] + b[1]) / 2 - r.top;
+        var k2 = Math.min(2.5, Math.max(0.2, cv.mode.k * d / cv.mode.d)), f = k2 / cv.mode.k;
+        cv.k = k2; cv.x = cx - (cx - cv.mode.x) * f; cv.y = cy - (cy - cv.mode.y) * f; applyView();
+      }
+    });
+    function end(e) {
+      if (!cv.ptrs[e.pointerId]) return;
+      delete cv.ptrs[e.pointerId];
+      if (cv.mode && cv.mode.type === "pan" && !cv.mode.moved) hideDetail();
+      if (!Object.keys(cv.ptrs).length) { cv.mode = null; vp.classList.remove("panning"); saveView(); }
+    }
+    vp.addEventListener("pointerup", end); vp.addEventListener("pointercancel", end);
+    vp.addEventListener("wheel", function (e) {
+      e.preventDefault(); var r = vp.getBoundingClientRect();
+      if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX)) zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+      else { cv.x -= e.deltaX; applyView(); saveView(); }
+    }, { passive: false });
+    function center() { return [vp.clientWidth / 2, vp.clientHeight / 2]; }
+    document.getElementById("zIn").addEventListener("click", function () { var c = center(); zoomAt(1.2, c[0], c[1]); });
+    document.getElementById("zOut").addEventListener("click", function () { var c = center(); zoomAt(1 / 1.2, c[0], c[1]); });
+    document.getElementById("zFit").addEventListener("click", fitView);
+    document.getElementById("zTidy").addEventListener("click", function () { var st = canvasState(cur()); st.pos = {}; save(); renderCanvas(true); });
+    document.getElementById("zFull").addEventListener("click", function () {
+      var w = document.getElementById("canvasWrap");
+      try {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (w.requestFullscreen) w.requestFullscreen().catch(function () { toast("Full screen isn't available here"); });
+        else toast("Full screen isn't available here");
+      } catch (e) { toast("Full screen isn't available here"); }
+    });
+    document.addEventListener("fullscreenchange", function () {
+      document.getElementById("zFull").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+      setTimeout(fitView, 60);
+    });
+    document.getElementById("viewList").addEventListener("click", function () { setSiteView("list"); });
+    document.getElementById("viewCanvas").addEventListener("click", function () { setSiteView("canvas"); });
+  }
+  function setSiteView(v) {
+    state.siteView = v; save();
+    document.getElementById("viewList").setAttribute("aria-pressed", v === "list" ? "true" : "false");
+    document.getElementById("viewCanvas").setAttribute("aria-pressed", v === "canvas" ? "true" : "false");
+    document.getElementById("groups").classList.toggle("hidden", v === "canvas");
+    document.getElementById("siteRoot").classList.toggle("hidden", v === "canvas");
+    document.getElementById("canvasWrap").classList.toggle("hidden", v !== "canvas");
+    if (v === "canvas") renderCanvas(false);
+  }
+
+  /* ---------- Step 5: security ---------- */
+  var SEC_STATES = [["todo", "Not started"], ["doing", "In progress"], ["done", "Done"], ["na", "Not applicable"]];
+  function renderSecurity() {
+    var p = cur(); p.sec = p.sec || {};
+    var ctls = activeControls(p), active = activeRuleIds(p);
+    var counted = ctls.filter(function (c) { return secStatus(p, c.id) !== "na"; });
+    var done = counted.filter(function (c) { return secStatus(p, c.id) === "done"; }).length;
+    document.getElementById("secSummary").textContent = done + " of " + counted.length + " controls done";
+    document.getElementById("secBar").style.width = (counted.length ? Math.round(100 * done / counted.length) : 0) + "%";
+    var list = document.getElementById("secList"); list.innerHTML = "";
+    ["launch", "scale", "mature"].forEach(function (pr) {
+      var inP = ctls.filter(function (c) { return c.priority === pr; }); if (!inP.length) return;
+      var g = el("div", { class: "secgroup" }, [el("h3", { text: SEC_PRIORITY[pr] })]);
+      inP.forEach(function (c) {
+        var stv = secStatus(p, c.id), id = "s-" + c.id.replace(":", "-");
+        var selc = el("select", { id: id, "aria-label": "Status for " + c.title });
+        SEC_STATES.forEach(function (o) { var op = el("option", { value: o[0], text: o[1] }); if (o[0] === stv) op.selected = true; selc.appendChild(op); });
+        selc.addEventListener("change", function () { p.sec[c.id] = p.sec[c.id] || {}; p.sec[c.id].status = selc.value; save(); renderSecurity(); renderSitemap(); });
+        var sup = c.supports.filter(function (r) { return active[r]; }).map(function (r) { return touchLabel(r); });
+        var supLine = el("div", { class: "sup" }, ["Helps with: " + (sup.length ? sup.join(" · ") : "good practice for this app")]);
+        g.appendChild(el("div", { class: "ctl" + (stv === "done" ? " done" : "") + (stv === "na" ? " na" : "") }, [
+          el("div", { class: "head" }, [el("span", { class: "t", text: c.title }), selc]),
+          el("ul", {}, c.what.map(function (w) { return el("li", { text: w }); })),
+          supLine,
+          learnBox(c)
+        ]));
+      });
+      list.appendChild(g);
+    });
+  }
+
+  // "Learn more": why the control matters, with official government / EU sources only. Open state survives re-renders.
+  var openLearn = {};
+  function learnBox(c) {
+    var info = SEC_LEARN[c.id]; if (!info) return null;
+    var d = el("details", { class: "learn" });
+    if (openLearn[c.id]) d.open = true;
+    d.addEventListener("toggle", function () { openLearn[c.id] = d.open; });
+    var sum = el("summary", {}, ["Learn more"]);
+    sum.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    d.appendChild(sum);
+    var body = el("div", { class: "lbody" });
+    info.text.forEach(function (t) { body.appendChild(el("p", { style: "margin:0", text: t })); });
+    d.appendChild(body);
+    return d;
+  }
+
+  /* ---------- Step 6: the compliance plan ---------- */
+  function planModel() {
+    var p = cur(), today = todayISO(), hits = evaluate(p);
+    var active = hits.filter(function (h) { return h.dec.choice !== "na"; });
+    var deadlines = [];
+    active.forEach(function (h) { h.rule.dates.forEach(function (d) { deadlines.push({ date: d[0], label: d[1], rule: h.rule.title }); }); });
+    deadlines.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var docs = [];
+    active.forEach(function (h) { (RULE_DOCS[h.rule.id] || []).forEach(function (t) { docs.push({ doc: t, rule: h.rule.title, choice: h.dec.choice }); }); });
+    var fired = hits.map(function (h) { return h.rule.id; });
+    return {
+      p: p, today: today, review: addMonths(today, 6),
+      profile: QUESTIONS.map(function (q) { return { q: q.label, a: answerText(q, p[q.id]), reason: p.edited[q.id] ? "Set by you" : (p.analysis && p.analysis.reasons && p.analysis.reasons[q.id]) || "" }; }),
+      scope: hits, active: active,
+      todo: active.filter(function (h) { return h.dec.choice === "include"; }),
+      confirm: active.filter(function (h) { return h.dec.choice === "confirm"; }),
+      excluded: hits.filter(function (h) { return h.dec.choice === "na"; }),
+      notTriggered: RULES.filter(function (r) { return fired.indexOf(r.id) === -1; }).map(function (r) { return r.title; }),
+      deadlines: deadlines, docs: docs,
+      pages: sitePages(p),
+      controls: activeControls(p).map(function (c) { return { c: c, status: secStatus(p, c.id) }; })
+    };
+  }
+  var DEC = { include: "To do", confirm: "Confirm with lawyer", na: "Not applicable" };
+  var TRIGGERS = ["you add AI features or change what the AI does", "you start selling to consumers, or add payments", "users can upload or publish content", "you ship an installable app, SDK or device", "you enter a new country or sector, or start selling to banks or other regulated firms", "the business passes 10, 50 or 250 people, or €2m / €10m turnover"];
+
+  function planMarkdown(M) {
+    var p = M.p, L = [];
+    L.push("# Compliance plan: " + p.name, "");
+    L.push("Prepared " + fmtDate(M.today) + " · Rules as of " + fmtDate(RULES_AS_OF) + " · Next review by " + fmtDate(M.review), "");
+    L.push("> This plan is a checklist built from public sources, not legal advice. Items marked \"Confirm with lawyer\" need professional confirmation before you rely on them.", "");
+    L.push("## 1. Product", "", p.description || "(No description)", "");
+    if (p.analysis && p.analysis.summary) L.push("**Summary:** " + p.analysis.summary, "");
+    if (p.analysis && p.analysis.assumptions && p.analysis.assumptions.length) { L.push("**Assumptions**", ""); p.analysis.assumptions.forEach(function (t) { L.push("- " + t); }); L.push(""); }
+    if (p.analysis && p.analysis.openQuestions && p.analysis.openQuestions.length) { L.push("**Open questions**", ""); p.analysis.openQuestions.forEach(function (t) { L.push("- [ ] " + t); }); L.push(""); }
+    L.push("## 2. Scope decisions", "", "| Obligation | Status | Decision | Target | Owner | Note |", "| --- | --- | --- | --- | --- | --- |");
+    M.scope.forEach(function (h) { L.push("| " + h.rule.title + " | " + (h.status === "applies" ? "Applies" : "Check") + " | " + DEC[h.dec.choice] + " | " + (h.dec.target ? fmtDate(h.dec.target) : "") + " | " + h.dec.owner.replace(/\|/g, "/") + " | " + h.dec.note.replace(/\|/g, "/") + " |"); });
+    L.push("");
+    L.push("## 3. Deadlines", "");
+    if (!M.deadlines.length) L.push("No dated obligations.");
+    M.deadlines.forEach(function (d) { L.push("- **" + fmtDate(d.date) + "** (" + (d.date < M.today ? "in force" : "in " + daysBetween(M.today, d.date) + " days") + "): " + d.rule + ": " + d.label); });
+    L.push("", "## 4. Action plan", "");
+    M.active.forEach(function (h, i) {
+      var r = h.rule;
+      L.push("### 4." + (i + 1) + " " + r.title + (h.dec.choice === "confirm" ? " (confirm with lawyer)" : ""), "");
+      L.push("*" + r.law + "* · " + r.kind + (h.dec.target ? " · Target " + fmtDate(h.dec.target) : "") + (h.dec.owner ? " · Owner: " + h.dec.owner : ""), "");
+      L.push("Why: " + r.why, "");
+      if (h.dec.note) L.push("Note: " + h.dec.note, "");
+      r.actions.forEach(function (t, j) { L.push("- [" + (p.done[r.id + ":" + j] ? "x" : " ") + "] " + t); });
+      L.push("", "Penalty: " + r.penalty);
+      if (r.sources.length) L.push("Sources: " + r.sources.map(function (s) { return "[" + s[0] + "](" + s[1] + ")"; }).join(", "));
+      if (r.note) L.push("Note on the rule: " + r.note);
+      L.push("");
+    });
+    L.push("## 5. Site compliance map", "", "What to build into each page of the app.", "");
+    SITE_GROUPS.forEach(function (g) {
+      var inG = M.pages.filter(function (pg) { return pg.group === g; }); if (!inG.length) return;
+      L.push("### " + g, "");
+      inG.forEach(function (pg) { L.push("**" + pg.name + "**" + (pg.purpose ? " (" + pg.purpose + ")" : "")); pg.touch.forEach(function (t) { L.push("- [ ] " + t[1] + " _(" + touchLabel(t[0]) + ")_"); }); L.push(""); });
+    });
+    L.push("## 6. Security controls", "", "| Control | When | Status | Helps with |", "| --- | --- | --- | --- |");
+    M.controls.forEach(function (x) { var st = SEC_STATES.filter(function (s) { return s[0] === x.status; })[0][1]; L.push("| " + x.c.title + " | " + SEC_PRIORITY[x.c.priority] + " | " + st + " | " + x.c.supports.map(touchLabel).join(", ") + " |"); });
+    L.push("");
+    M.controls.forEach(function (x) { if (x.status === "na") return; L.push("**" + x.c.title + "**"); x.c.what.forEach(function (w) { L.push("- [" + (x.status === "done" ? "x" : " ") + "] " + w); }); L.push(""); });
+    L.push("## 7. Documents to produce", "", "| Document | For | Status |", "| --- | --- | --- |");
+    M.docs.forEach(function (d) { L.push("| " + d.doc + " | " + d.rule + " | Not started |"); });
+    L.push("", "## 8. Excluded obligations (audit trail)", "");
+    if (!M.excluded.length) L.push("None.");
+    M.excluded.forEach(function (h) { L.push("- **" + h.rule.title + "**: " + (h.dec.note || "No reason recorded; add one.")); });
+    L.push("", "Rules considered but not triggered by the answers: " + (M.notTriggered.join("; ") || "none") + ".", "");
+    L.push("## 9. Project profile", "", "| Question | Answer | Basis |", "| --- | --- | --- |");
+    M.profile.forEach(function (x) { L.push("| " + x.q + " | " + x.a + " | " + x.reason.replace(/\|/g, "/") + " |"); });
+    L.push("", "## 10. Review", "", "Review this plan by " + fmtDate(M.review) + ", and re-run the check sooner if:", "");
+    TRIGGERS.forEach(function (t) { L.push("- " + t); });
+    L.push("", "## 11. Evidence log", "", "| Date | Obligation | What was done | Evidence (link or file) |", "| --- | --- | --- | --- |", "| | | | |", "");
+    return L.join("\n");
+  }
+
+  function planHTML(M, standalone) {
+    var p = M.p, H = [];
+    function src(r) { return r.sources.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + "</a>"; }).join(" · "); }
+    H.push("<h1>Compliance plan: " + esc(p.name) + "</h1>");
+    H.push('<p class="meta-line">Prepared ' + fmtDate(M.today) + " · Rules as of " + fmtDate(RULES_AS_OF) + " · Next review by " + fmtDate(M.review) + "</p>");
+    H.push('<p class="box">This plan is a checklist built from public sources, not legal advice. Items marked "Confirm with lawyer" need professional confirmation before you rely on them.</p>');
+    H.push("<h2>1. Product</h2><p>" + esc(p.description || "(No description)") + "</p>");
+    if (p.analysis && p.analysis.summary) H.push("<p><strong>Summary:</strong> " + esc(p.analysis.summary) + "</p>");
+    if (p.analysis && p.analysis.assumptions && p.analysis.assumptions.length) H.push("<p><strong>Assumptions</strong></p><ul>" + p.analysis.assumptions.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    if (p.analysis && p.analysis.openQuestions && p.analysis.openQuestions.length) H.push("<p><strong>Open questions</strong></p><ul>" + p.analysis.openQuestions.map(function (t) { return "<li>☐ " + esc(t) + "</li>"; }).join("") + "</ul>");
+    H.push("<h2>2. Scope decisions</h2><table><thead><tr><th>Obligation</th><th>Status</th><th>Decision</th><th>Target</th><th>Owner</th><th>Note</th></tr></thead><tbody>");
+    M.scope.forEach(function (h) { H.push("<tr><td>" + esc(h.rule.title) + "</td><td>" + (h.status === "applies" ? "Applies" : "Check") + "</td><td>" + DEC[h.dec.choice] + "</td><td style=\"white-space:nowrap\">" + (h.dec.target ? fmtDate(h.dec.target) : "") + "</td><td>" + esc(h.dec.owner) + "</td><td>" + esc(h.dec.note) + "</td></tr>"); });
+    H.push("</tbody></table>");
+    H.push("<h2>3. Deadlines</h2>");
+    if (!M.deadlines.length) H.push("<p>No dated obligations.</p>");
+    else { H.push("<table><thead><tr><th>Date</th><th>What</th><th>When</th></tr></thead><tbody>"); M.deadlines.forEach(function (d) { H.push("<tr><td style=\"white-space:nowrap\">" + fmtDate(d.date) + "</td><td>" + esc(d.rule + ": " + d.label) + "</td><td>" + (d.date < M.today ? "in force" : "in " + daysBetween(M.today, d.date) + " days") + "</td></tr>"); }); H.push("</tbody></table>"); }
+    H.push("<h2>4. Action plan</h2>");
+    M.active.forEach(function (h, i) {
+      var r = h.rule;
+      H.push("<h3>4." + (i + 1) + " " + esc(r.title) + (h.dec.choice === "confirm" ? " (confirm with lawyer)" : "") + "</h3>");
+      H.push('<p class="meta-line">' + esc(r.law) + " · " + r.kind + (h.dec.target ? " · Target " + fmtDate(h.dec.target) : "") + (h.dec.owner ? " · Owner: " + esc(h.dec.owner) : "") + "</p>");
+      H.push("<p>Why: " + esc(r.why) + "</p>");
+      if (h.dec.note) H.push("<p>Note: " + esc(h.dec.note) + "</p>");
+      H.push("<ul>" + r.actions.map(function (t, j) { return "<li>" + (p.done[r.id + ":" + j] ? "☑ " : "☐ ") + esc(t) + "</li>"; }).join("") + "</ul>");
+      H.push('<p class="meta-line">Penalty: ' + esc(r.penalty) + (r.sources.length ? "<br>Sources: " + src(r) : "") + (r.note ? "<br>Note on the rule: " + esc(r.note) : "") + "</p>");
+    });
+    H.push("<h2>5. Site compliance map</h2><p>What to build into each page of the app.</p>");
+    SITE_GROUPS.forEach(function (g) {
+      var inG = M.pages.filter(function (pg) { return pg.group === g; }); if (!inG.length) return;
+      H.push("<h3>" + esc(g) + "</h3><table><thead><tr><th>Page</th><th>Build in</th><th>For</th></tr></thead><tbody>");
+      inG.forEach(function (pg) { pg.touch.forEach(function (t, i) { H.push("<tr>" + (i === 0 ? '<td rowspan="' + pg.touch.length + '"><strong>' + esc(pg.name) + "</strong>" + (pg.purpose ? "<br><span class=\"meta-line\">" + esc(pg.purpose) + "</span>" : "") + "</td>" : "") + "<td>☐ " + esc(t[1]) + "</td><td>" + esc(touchLabel(t[0])) + "</td></tr>"); }); });
+      H.push("</tbody></table>");
+    });
+    H.push("<h2>6. Security controls</h2><table><thead><tr><th>Control</th><th>When</th><th>Status</th><th>Helps with</th></tr></thead><tbody>");
+    M.controls.forEach(function (x) { var st = SEC_STATES.filter(function (s) { return s[0] === x.status; })[0][1]; H.push("<tr><td>" + esc(x.c.title) + "</td><td>" + SEC_PRIORITY[x.c.priority] + "</td><td>" + st + "</td><td>" + esc(x.c.supports.map(touchLabel).join(", ")) + "</td></tr>"); });
+    H.push("</tbody></table>");
+    M.controls.forEach(function (x) { if (x.status === "na") return; H.push("<h3>" + esc(x.c.title) + "</h3><ul>" + x.c.what.map(function (w) { return "<li>" + (x.status === "done" ? "☑ " : "☐ ") + esc(w) + "</li>"; }).join("") + "</ul>"); });
+    H.push("<h2>7. Documents to produce</h2><table><thead><tr><th>Document</th><th>For</th><th>Status</th></tr></thead><tbody>");
+    M.docs.forEach(function (d) { H.push("<tr><td>" + esc(d.doc) + "</td><td>" + esc(d.rule) + "</td><td>Not started</td></tr>"); });
+    H.push("</tbody></table>");
+    H.push("<h2>8. Excluded obligations (audit trail)</h2>");
+    H.push(M.excluded.length ? "<ul>" + M.excluded.map(function (h) { return "<li><strong>" + esc(h.rule.title) + "</strong>: " + esc(h.dec.note || "No reason recorded; add one.") + "</li>"; }).join("") + "</ul>" : "<p>None.</p>");
+    H.push('<p class="meta-line">Rules considered but not triggered by the answers: ' + esc(M.notTriggered.join("; ") || "none") + ".</p>");
+    H.push("<h2>9. Project profile</h2><table><thead><tr><th>Question</th><th>Answer</th><th>Basis</th></tr></thead><tbody>");
+    M.profile.forEach(function (x) { H.push("<tr><td>" + esc(x.q) + "</td><td>" + esc(x.a) + "</td><td>" + esc(x.reason) + "</td></tr>"); });
+    H.push("</tbody></table>");
+    H.push("<h2>10. Review</h2><p>Review this plan by " + fmtDate(M.review) + ", and re-run the check sooner if:</p><ul>" + TRIGGERS.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>");
+    H.push("<h2>11. Evidence log</h2><table><thead><tr><th>Date</th><th>Obligation</th><th>What was done</th><th>Evidence (link or file)</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></tbody></table>");
+    var inner = H.join("\n");
+    if (!standalone) return inner;
+    return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Compliance plan: ' + esc(p.name) + '</title><style>body{font:15px/1.5 "IBM Plex Sans",Calibri,Arial,sans-serif;color:#1d2328;max-width:820px;margin:32px auto;padding:0 24px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid #d9ddd6}h3{font-size:15px;margin:18px 0 6px}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;border:1px solid #d9ddd6;padding:6px 8px;vertical-align:top}th{background:#f4f5f2}.meta-line{color:#5d666e;font-size:13px}.box{background:#f4f5f2;padding:10px 14px}a{color:#1f5c4a}@media print{body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body>\n' + inner + "\n</body></html>";
+  }
+  function renderPlan() { document.getElementById("doc").innerHTML = planHTML(planModel(), false); }
+  function slug(s) { return (s || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "project"; }
+  function offerDownload(ext) {
+    var M = planModel(), data = ext === "md" ? planMarkdown(M) : planHTML(M, true), st = document.getElementById("dlStatus");
+    var name = slug(M.p.name) + "-compliance-plan." + ext;
+    if (!downloadsNs) {
+      // Running outside claude.ai (e.g. on localhost): a plain browser download works here.
+      try {
+        var blob = new Blob([data], { type: ext === "md" ? "text/markdown;charset=utf-8" : "text/html;charset=utf-8" });
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        st.textContent = "Saved " + name;
+      } catch (e) { st.textContent = "Download isn't available here; use Copy as Markdown instead."; }
+      return;
+    }
+    downloadsNs.save({ filename: name, data: data }).then(function (r) { st.textContent = r.status === "saved" ? "Saved " + name : ""; }, function (e) {
+      var c = e && e.code;
+      st.textContent = c === "declined" ? "Download cancelled." : c === "rate_limited" ? "A download prompt is already open." : "Download isn't available here; use Copy as Markdown instead.";
+    });
+  }
+  function copyMd() {
+    var text = planMarkdown(planModel()), box = document.getElementById("copybox");
+    function fallback() { box.style.display = "block"; box.value = text; box.focus(); box.select(); toast("Select all and copy from the box"); }
+    try { navigator.clipboard.writeText(text).then(function () { toast("Plan copied as Markdown"); }, fallback); } catch (e) { fallback(); }
+  }
+
+  /* ---------- Generate: unlocks site map, security and plan for the current inputs ---------- */
+  var LOCKED_STEPS = ["sitemap", "security", "plan"];
+  // What the generated steps depend on: the description, the answers and each obligation's decision.
+  function inputSig(p) {
+    var dec = {}; Object.keys(p.decisions || {}).sort().forEach(function (k) { dec[k] = (p.decisions[k] || {}).choice || ""; });
+    return JSON.stringify({ d: (p.description || "").trim(), a: QUESTIONS.map(function (q) { return p[q.id]; }), c: dec });
+  }
+  function isGenerated(p) { return !!p.genSig && p.genSig === inputSig(p); }
+  function updateStepLocks() {
+    var ok = isGenerated(cur());
+    document.querySelectorAll("nav.steps button").forEach(function (b) {
+      if (LOCKED_STEPS.indexOf(b.dataset.step) === -1) return;
+      b.disabled = !ok;
+      if (ok) b.removeAttribute("title"); else b.title = "Generate in step 3 first";
+    });
+  }
+  var generating = false;
+  function generate() {
+    if (generating) return;
+    var p = cur(), btn = document.getElementById("genBtn"), st = document.getElementById("genStatus");
+    generating = true; btn.disabled = true; st.textContent = "processing...";
+    var desc = (p.description || "").trim();
+    // On claude.ai, ask Claude for product-specific pages if the description has none yet.
+    var work = sampleFn && desc.length >= 20 && !(Array.isArray(p.customPages) && p.customPages.length) ? Promise.resolve(tailor()).catch(function () {}) : Promise.resolve();
+    var minWait = new Promise(function (r) { setTimeout(r, 900); });   // long enough to read "processing..."
+    Promise.all([work, minWait]).then(done, done);
+    function done() {
+      p.genSig = inputSig(p); save();
+      generating = false; btn.disabled = false; st.textContent = "";
+      updateStepLocks();
+      goto("sitemap", true);
+    }
+  }
+
+  /* ---------- Navigation and projects ---------- */
+  function needsAnalysis(p) {
+    var d = (p.description || "").trim();
+    if (d.length < 20) return false;
+    if (!p.analysis) return true;
+    if (p.analysedDesc) return p.analysedDesc !== d;
+    return !(p.analysis.source === "example" && d === EXAMPLE_DESC.trim());
+  }
+  function goto(step, noCheck) {
+    if (!noCheck && step !== "describe" && !document.getElementById("analyseBtn").disabled && needsAnalysis(cur())) { analyse(step); return; }
+    if (LOCKED_STEPS.indexOf(step) !== -1 && !isGenerated(cur())) step = "obligations";
+    state.step = step; save();
+    updateStepLocks();
+    document.querySelectorAll("section.step").forEach(function (s) { s.classList.toggle("hidden", s.id !== "step-" + step); });
+    document.querySelectorAll("nav.steps button").forEach(function (b) { if (b.dataset.step === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    if (step === "plan") renderPlan();
+    if (step === "sitemap") { setSiteView("canvas"); renderSitemap(); }
+    if (step === "security") renderSecurity();
+    window.scrollTo(0, 0);
+  }
+  function renderProjects() {
+    var sel = document.getElementById("projSel"); sel.innerHTML = "";
+    state.projects.forEach(function (p, i) { var o = el("option", { value: String(i), text: p.name }); if (i === state.current) o.selected = true; sel.appendChild(o); });
+    document.getElementById("projName").value = cur().name;
+  }
+  function renderAll() { cv.selected = null; cv.areaHL = null; document.getElementById("cdetail").classList.add("hidden"); preEnhance = null; document.getElementById("undoEnhanceBtn").classList.add("hidden"); renderProjects(); renderAnalysis(); renderForm(); renderObligations(); goto(state.step, true); }
+
+  document.querySelectorAll("nav.steps button").forEach(function (b) { b.addEventListener("click", function () { goto(b.dataset.step); }); });
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { goto(b.dataset.go); }); });
+  document.getElementById("analyseBtn").addEventListener("click", analyse);
+  document.getElementById("enhanceBtn").addEventListener("click", enhance);
+  document.getElementById("undoEnhanceBtn").addEventListener("click", undoEnhance);
+  document.getElementById("tailorBtn").addEventListener("click", tailor);
+  document.getElementById("resetPagesBtn").addEventListener("click", function () { cur().customPages = null; save(); document.getElementById("tailorStatus").textContent = "Using generic app pages."; renderSitemap(); });
+  document.getElementById("hlSel").addEventListener("change", renderSitemap);
+  document.getElementById("desc").addEventListener("input", function (e) { cur().description = e.target.value; save(); });
+  document.getElementById("projSel").addEventListener("change", function (e) { state.current = Number(e.target.value); openRules = {}; save(); renderAll(); });
+  document.getElementById("projName").addEventListener("input", function (e) { cur().name = e.target.value || "Untitled project"; save(); var o = document.querySelector("#projSel option[value='" + state.current + "']"); if (o) o.textContent = cur().name; });
+  document.getElementById("newBtn").addEventListener("click", function () {
+    state.projects.push(blankProfile({ name: "New project", eu: true, personal: true }));
+    state.current = state.projects.length - 1; state.step = "describe"; openRules = {}; save(); renderAll();
+    var n = document.getElementById("projName"); n.focus(); n.select();
+  });
+  document.getElementById("delBtn").addEventListener("click", function () {
+    var b = document.getElementById("delBtn");
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Click again to delete"; setTimeout(function () { b.dataset.armed = ""; b.textContent = "Delete"; }, 3000); return; }
+    b.dataset.armed = ""; b.textContent = "Delete";
+    state.projects.splice(state.current, 1);
+    if (!state.projects.length) state.projects = [exampleProject()];
+    state.current = 0; openRules = {}; save(); renderAll();
+  });
+  document.getElementById("dlMd").addEventListener("click", function () { offerDownload("md"); });
+  document.getElementById("dlHtml").addEventListener("click", function () { offerDownload("html"); });
+  document.getElementById("copyMd").addEventListener("click", copyMd);
+  document.getElementById("genBtn").addEventListener("click", generate);
+
+  document.getElementById("asof").textContent = RULES_AS_OF;
+  load(); bindCanvas(); renderAll();
+
+  // Capabilities light up when available; the page works without them.
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("sample").then(function (s) { sampleFn = s; }, function () {});
+    window.claude.use("downloads").then(function (d) { downloadsNs = d; if (!d) { document.getElementById("dlMd").classList.add("hidden"); document.getElementById("dlHtml").classList.add("hidden"); } }, function () {});
+  }
+})();
+</script>
+<script>
+/* Header call to action: back to step 1. */
+(function () {
+  var cta = document.getElementById("ctaTop"); if (!cta) return;
+  cta.addEventListener("click", function () {
+    var b = document.querySelector('nav.steps [data-step="describe"]'); if (b) b.click();
+    var d = document.getElementById("desc"); if (d) setTimeout(function () { d.focus({ preventScroll: true }); }, 50);
+  });
+})();
+/* Keep the current step visible in the steps bar (it scrolls sideways on narrow screens). */
+(function () {
+  var nav = document.querySelector("nav.steps"); if (!nav) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function centre(smooth) {
+    var b = nav.querySelector('[aria-current="step"]'); if (!b || nav.scrollWidth <= nav.clientWidth) return;
+    var left = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2;
+    try { nav.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? "smooth" : "auto" }); } catch (e) { nav.scrollLeft = left; }
+  }
+  new MutationObserver(function () { centre(true); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  window.addEventListener("resize", function () { centre(false); });
+  centre(false);
+})();
+</script>
+</body>
+</html>
