@@ -29,21 +29,40 @@
     { id: "pld", t: "Product liability for software", law: "Directive (EU) 2024/2853", when: function (a) { return a.eu && (a.app || a.saas); }, s: "check", dates: [["2026-12-09", "New liability rules for software placed on the market"]] },
     { id: "ai-lit", t: "AI Act: AI literacy and prohibited practices", law: "Regulation (EU) 2024/1689, Arts 4–5", when: function (a) { return a.eu && a.ai; }, s: "applies", dates: [] },
     { id: "ai-50", t: "AI Act: transparency (Article 50)", law: "AI Act Art 50", when: function (a) { return a.eu && a.ai; }, s: "applies", dates: [["2026-08-02", "Article 50 applies"], ["2026-12-02", "Marking grace period ends"]] },
-    { id: "ksef", t: "KSeF mandatory e-invoicing", law: "Polish VAT Act, art. 106ni", when: function (a) { return a.pl && a.vat; }, s: "applies", dates: [["2026-04-01", "Mandatory for most taxpayers"], ["2027-01-01", "Administrative penalties start"]] }
+    { id: "ksef", t: "KSeF mandatory e-invoicing", law: "Polish VAT Act, art. 106ni", when: function (a) { return a.pl && a.vat; }, s: "applies", dates: [["2026-04-01", "Mandatory for most taxpayers"], ["2027-01-01", "Administrative penalties start"]] },
+    // Industry-driven: these depend on the sector, not on a single toggle.
+    { id: "gdpr-risk", t: "GDPR higher-risk processing", law: "GDPR Arts 8, 9, 35, 37", when: function (a) { return a.eu && a.personal && a.sens; }, s: "applies", dates: [] },
+    { id: "ai-high", t: "AI Act: high-risk systems", law: "AI Act Arts 6–49, Annex III", when: function (a) { return a.eu && a.ai && a.hrai; }, s: "check", dates: [["2027-12-02", "Stand-alone high-risk AI rules apply"]] },
+    { id: "reg-cust", t: "Security demands from regulated customers", law: "NIS2 supply-chain duties; DORA ICT third-party risk", when: function (a) { return a.eu && a.reg; }, s: "check", dates: [] }
   ];
   var KEYS = ["eu", "pl", "micro", "personal", "cookies", "marketing", "sells", "ugc", "saas", "app", "ai", "vat"];
+  // Each industry sets the toggles plus sector traits the toggles can't express:
+  // sens = special-category or children's data, hrai = AI use in an Annex III area, reg = customers are regulated (finance, critical sectors).
   var PRESETS = {
     invoice: { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 1, marketing: 0, sells: 1, ugc: 0, saas: 1, app: 0, ai: 1, vat: 1 },
+    fintech: { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 1, marketing: 1, sells: 1, ugc: 0, saas: 1, app: 1, ai: 1, vat: 1, hrai: 1, reg: 1 },
+    health:  { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 1, marketing: 0, sells: 1, ugc: 0, saas: 0, app: 1, ai: 1, vat: 1, sens: 1, hrai: 1 },
+    edtech:  { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 1, marketing: 0, sells: 1, ugc: 1, saas: 1, app: 0, ai: 1, vat: 1, sens: 1, hrai: 1 },
+    hr:      { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 0, marketing: 0, sells: 0, ugc: 0, saas: 1, app: 0, ai: 1, vat: 1, hrai: 1 },
+    ecom:    { eu: 1, pl: 1, micro: 0, personal: 1, cookies: 1, marketing: 1, sells: 1, ugc: 0, saas: 0, app: 0, ai: 0, vat: 1 },
     market:  { eu: 1, pl: 1, micro: 0, personal: 1, cookies: 1, marketing: 1, sells: 1, ugc: 1, saas: 0, app: 0, ai: 0, vat: 1 },
+    media:   { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 1, marketing: 1, sells: 1, ugc: 1, saas: 0, app: 1, ai: 1, vat: 1 },
     mobile:  { eu: 1, pl: 0, micro: 1, personal: 1, cookies: 1, marketing: 0, sells: 1, ugc: 0, saas: 0, app: 1, ai: 1, vat: 0 },
-    tool:    { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 0, marketing: 0, sells: 0, ugc: 0, saas: 1, app: 1, ai: 0, vat: 1 }
+    tool:    { eu: 1, pl: 1, micro: 1, personal: 1, cookies: 0, marketing: 0, sells: 0, ugc: 0, saas: 1, app: 1, ai: 0, vat: 1, reg: 1 }
   };
+  var TRAITS = ["sens", "hrai", "reg"];
+  var industrySel = document.getElementById("industry"), industry = "invoice";
   var inputs = {};
   KEYS.forEach(function (k) { inputs[k] = document.getElementById("t-" + k); });
   var obs = document.getElementById("obs"), tally = document.getElementById("tally"), next = document.getElementById("next");
   var shown = {};
 
-  function state() { var a = {}; KEYS.forEach(function (k) { a[k] = !!(inputs[k] && inputs[k].checked); }); return a; }
+  function state() {
+    var a = {}, p = PRESETS[industry] || {};
+    KEYS.forEach(function (k) { a[k] = !!(inputs[k] && inputs[k].checked); });
+    TRAITS.forEach(function (k) { a[k] = !!p[k]; });
+    return a;
+  }
   function render(animate) {
     var a = state();
     var hits = RULES.filter(function (r) { return r.when(a); });
@@ -76,19 +95,16 @@
   }
   function setPreset(name) {
     var p = PRESETS[name]; if (!p) return;
+    industry = name;
+    if (industrySel) industrySel.value = name;
     KEYS.forEach(function (k) { if (inputs[k]) inputs[k].checked = !!p[k]; });
-    document.querySelectorAll(".preset").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-preset") === name ? "true" : "false"); });
   }
-  document.querySelectorAll(".preset").forEach(function (b) {
-    b.addEventListener("click", function () { setPreset(b.getAttribute("data-preset")); render(true); });
-  });
+  if (industrySel) industrySel.addEventListener("change", function () { setPreset(industrySel.value); render(true); });
+  // Manual toggles fine-tune the setup; the industry's sector traits stay in effect.
   KEYS.forEach(function (k) {
-    if (inputs[k]) inputs[k].addEventListener("change", function () {
-      document.querySelectorAll(".preset").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-      render(true);
-    });
+    if (inputs[k]) inputs[k].addEventListener("change", function () { render(true); });
   });
-  setPreset("invoice"); render(false);
+  setPreset(industrySel && PRESETS[industrySel.value] ? industrySel.value : "invoice"); render(false);
 
   /* ---------- Deadline calendar ---------- */
   var CAL = [

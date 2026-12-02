@@ -53,12 +53,22 @@
 
       <div class="checker" id="try">
         <div class="ck-bar">
-          <h2 id="ck-title">Try a quick check</h2>
-          <div class="presets" role="group" aria-label="Example projects">
-            <button type="button" class="preset" data-preset="invoice" aria-pressed="true">Invoice app with AI</button>
-            <button type="button" class="preset" data-preset="market" aria-pressed="false">Marketplace</button>
-            <button type="button" class="preset" data-preset="mobile" aria-pressed="false">Mobile app</button>
-            <button type="button" class="preset" data-preset="tool" aria-pressed="false">B2B dev tool</button>
+          <h2 id="ck-title">Try a quick check by industry</h2>
+          <div class="industry">
+            <label for="industry" class="sr-only">Industry</label>
+            <select id="industry">
+              <option value="invoice">Accounting and invoicing</option>
+              <option value="fintech">Fintech and payments</option>
+              <option value="health">Health and wellness</option>
+              <option value="edtech">Education</option>
+              <option value="hr">HR and recruiting</option>
+              <option value="ecom">E-commerce and retail</option>
+              <option value="market">Marketplaces and platforms</option>
+              <option value="media">Media and creator tools</option>
+              <option value="mobile">Consumer mobile apps</option>
+              <option value="tool">Developer tools and B2B SaaS</option>
+            </select>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
         <div class="ck-body">
@@ -85,7 +95,7 @@
           </div>
         </div>
         <div class="ck-foot">
-          <span>A preview of 13 of the 21 obligations. The full check asks 19 questions and builds the whole plan.</span>
+          <span>A preview of 16 of the 21 obligations. The full check asks 19 questions and builds the whole plan.</span>
           <a href="check.html">Check idea or feature →</a>
         </div>
       </div>
